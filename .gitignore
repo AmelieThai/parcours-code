@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.cmi
+*.cmo
+*.cmx
+*.o
+*.exe
+a.out
