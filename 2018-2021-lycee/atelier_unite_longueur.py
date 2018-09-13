@@ -10,5 +10,11 @@ def en_metres(valeur, unite):
     return valeur * FACTEURS[unite]
 
 
+def convertir(valeur, source, cible):
+    """Convertir directement entre deux des unités reconnues."""
+    if cible not in FACTEURS: raise ValueError('Unité cible inconnue.')
+    return en_metres(valeur, source) / FACTEURS[cible]
+
+
 if __name__ == '__main__':
     print(en_metres(250, 'cm'))
