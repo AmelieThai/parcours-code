@@ -8,5 +8,16 @@ def formater(total_minutes):
     return f'{heures:02}:{minutes:02}'
 
 
+def ecart_minutes(debut, fin):
+    """Durée de début à fin, en avançant de moins de 24 h ; heures égales -> 0."""
+    def lire(texte):
+        if not isinstance(texte,str) or len(texte)!=5 or texte[2]!=':' or not (texte[:2]+texte[3:]).isascii() or not (texte[:2]+texte[3:]).isdigit():
+            raise ValueError('Heure HH:MM requise.')
+        h,m=int(texte[:2]),int(texte[3:])
+        if h>=24 or m>=60: raise ValueError('Heure hors limites.')
+        return 60*h+m
+    return (lire(fin)-lire(debut)) % 1440
+
+
 if __name__ == '__main__':
     print(formater(1501))
