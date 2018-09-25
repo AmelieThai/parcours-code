@@ -1,0 +1,6 @@
+{
+  "source": "atelier_horloge.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "01:01\n"
+}
