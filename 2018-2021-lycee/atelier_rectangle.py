@@ -12,5 +12,10 @@ def aire(largeur,hauteur):
     return largeur*hauteur
 
 
+def diagonale(largeur,hauteur):
+    _dimensions(largeur,hauteur)
+    return math.hypot(largeur,hauteur)
+
+
 if __name__ == '__main__':
     print(aire(3,4))
