@@ -1,0 +1,6 @@
+{
+  "source": "atelier_rectangle.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "12\n"
+}
