@@ -1,9 +1,11 @@
 import unittest
 from atelier_triangle import perimetre
 
-class AtelierTests(unittest.TestCase):
 
-    def test_perimetre_reference(self):
-        self.assertEqual(perimetre(3, 4, 5), 12)
-if __name__ == '__main__':
-    unittest.main()
+class AtelierTests(unittest.TestCase):
+    def test_perimetre_reference(self): self.assertEqual(perimetre(3,4,5),12)
+    def test_triangle_invalide(self):
+        for abc in [(1,2,3),(0,2,2),(-1,2,2),(float('nan'),2,2)]:
+            with self.assertRaises(ValueError): perimetre(*abc)
+
+if __name__ == "__main__": unittest.main()
