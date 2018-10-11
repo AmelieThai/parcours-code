@@ -15,5 +15,14 @@ def perimetre(a,b,c):
     return a+b+c
 
 
+def aire(a,b,c):
+    """Aire de Héron ; données modérées pour éviter débordement et arrondi extrême."""
+    x,y,z=_cotes(a,b,c)
+    s=(x+y+z)/2
+    resultat=math.sqrt(max(0.0,s*(s-x)*(s-y)*(s-z)))
+    if not math.isfinite(resultat): raise ValueError('Aire hors plage numérique.')
+    return resultat
+
+
 if __name__ == '__main__':
     print(perimetre(3,4,5))
