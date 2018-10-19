@@ -1,10 +1,15 @@
 import unittest
 from atelier_remises import appliquer
 
-class AtelierTests(unittest.TestCase):
 
+class AtelierTests(unittest.TestCase):
     def test_remise_reference(self):
-        self.assertEqual(appliquer(1000, 20), 800)
-        self.assertEqual(appliquer(101, 50), 51)
-if __name__ == '__main__':
-    unittest.main()
+        self.assertEqual(appliquer(1000,20),800)
+        self.assertEqual(appliquer(101,50),51)
+    def test_remise_bords_et_contrats(self):
+        self.assertEqual(appliquer(100,100),0)
+        self.assertEqual(appliquer(100,0),100)
+        for args in [(-1,2),(100,101),(1,2.5)]:
+            with self.assertRaises(ValueError): appliquer(*args)
+
+if __name__ == "__main__": unittest.main()
