@@ -10,5 +10,11 @@ def appliquer(centimes,pourcentage):
     return (centimes*(100-pourcentage)+50)//100
 
 
+def successives(centimes,pourcentages):
+    resultat=appliquer(centimes,0)
+    for pourcentage in pourcentages: resultat=appliquer(resultat,pourcentage)
+    return resultat
+
+
 if __name__ == '__main__':
     print(appliquer(1000,20))
