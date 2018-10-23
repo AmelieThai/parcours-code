@@ -1,0 +1,6 @@
+{
+  "source": "atelier_remises.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "800\n"
+}
