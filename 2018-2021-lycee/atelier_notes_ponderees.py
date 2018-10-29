@@ -17,5 +17,12 @@ def moyenne(notes,coefficients):
     return math.fsum(n*c for n,c in zip(notes,coefficients))/math.fsum(coefficients)
 
 
+def necessaire(notes,coefficients,objectif,coefficient_prochain):
+    """Note requise, éventuellement hors [0,20] si l'objectif est déjà acquis/impossible."""
+    notes,coefficients=_donnees(notes,coefficients)
+    _donnees([objectif],[coefficient_prochain])
+    return (objectif*(math.fsum(coefficients)+coefficient_prochain)-math.fsum(n*c for n,c in zip(notes,coefficients)))/coefficient_prochain
+
+
 if __name__ == '__main__':
     print(moyenne([10,16],[1,2]))
