@@ -7,5 +7,12 @@ def est_divisible(n,diviseur):
     return n%diviseur==0
 
 
+def par_tous(n,diviseurs):
+    """Sans diviseur, la propriété est vraie ; valider même après un échec."""
+    est_divisible(n,1)
+    resultats=[est_divisible(n,d) for d in diviseurs]
+    return all(resultats)
+
+
 if __name__ == '__main__':
     print(est_divisible(42,7))
