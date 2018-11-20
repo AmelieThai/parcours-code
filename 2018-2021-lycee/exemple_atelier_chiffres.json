@@ -1,0 +1,6 @@
+{
+  "source": "atelier_chiffres.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "9\n"
+}
