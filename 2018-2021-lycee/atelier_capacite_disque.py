@@ -7,5 +7,17 @@ def fichiers_possibles(capacite,taille):
     return capacite//taille
 
 
+def remplir(capacite,tailles):
+    """Placer dans l'ordre jusqu'au premier fichier trop grand ; retourner (nombre,reste)."""
+    fichiers_possibles(capacite,1)
+    tailles=list(tailles)
+    for taille in tailles: fichiers_possibles(0,taille)
+    reste=capacite; nombre=0
+    for taille in tailles:
+        if taille>reste: break
+        reste-=taille; nombre+=1
+    return nombre,reste
+
+
 if __name__ == '__main__':
     print(fichiers_possibles(1000,300))
