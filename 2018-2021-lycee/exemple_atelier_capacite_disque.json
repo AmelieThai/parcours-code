@@ -1,0 +1,6 @@
+{
+  "source": "atelier_capacite_disque.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "3\n"
+}
