@@ -1,11 +1,13 @@
 import unittest
 from atelier_boucles_sommes import somme_carres
 
-class AtelierTests(unittest.TestCase):
 
+class AtelierTests(unittest.TestCase):
     def test_carres_reference(self):
-        self.assertEqual(somme_carres(3), 14)
-        for n in range(20):
-            self.assertEqual(somme_carres(n), n * (n + 1) * (2 * n + 1) // 6)
-if __name__ == '__main__':
-    unittest.main()
+        self.assertEqual(somme_carres(3),14)
+        for n in range(20): self.assertEqual(somme_carres(n),n*(n+1)*(2*n+1)//6)
+    def test_carres_contrats(self):
+        for n in (-1,True,1.5):
+            with self.assertRaises(ValueError): somme_carres(n)
+
+if __name__ == "__main__": unittest.main()
