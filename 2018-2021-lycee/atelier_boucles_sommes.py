@@ -12,5 +12,16 @@ def somme_carres(n):
     return total
 
 
+def somme_geometrique(raison,n):
+    """Sommer 1+q+...+q^(n-1), y compris q=1 ; n=0 donne 0."""
+    _nombre(n)
+    if isinstance(raison,bool) or not isinstance(raison,(int,float)) or not math.isfinite(raison):
+        raise ValueError('Raison numérique finie requise.')
+    total=0; terme=1
+    for _ in range(n):
+        total+=terme; terme*=raison
+    return total
+
+
 if __name__ == '__main__':
     print(somme_carres(3))
