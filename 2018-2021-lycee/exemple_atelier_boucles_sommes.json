@@ -1,0 +1,6 @@
+{
+  "source": "atelier_boucles_sommes.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "14\n"
+}
