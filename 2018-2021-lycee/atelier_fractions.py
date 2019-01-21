@@ -11,5 +11,10 @@ def simplifier(numerateur,denominateur):
     return numerateur//diviseur,denominateur//diviseur
 
 
+def additionner(n1,d1,n2,d2):
+    n1,d1=simplifier(n1,d1); n2,d2=simplifier(n2,d2)
+    return simplifier(n1*d2+n2*d1,d1*d2)
+
+
 if __name__ == '__main__':
     print(simplifier(6,-8))
