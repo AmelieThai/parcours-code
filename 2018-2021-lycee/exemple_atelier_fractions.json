@@ -1,0 +1,6 @@
+{
+  "source": "atelier_fractions.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "(-3, 4)\n"
+}
