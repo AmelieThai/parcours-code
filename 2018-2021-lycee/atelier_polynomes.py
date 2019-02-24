@@ -16,5 +16,10 @@ def evaluer(coefficients,x):
     return resultat
 
 
+def derivee(coefficients):
+    coefficients=_coefficients(coefficients)
+    return [i*coefficients[i] for i in range(1,len(coefficients))] or [0]
+
+
 if __name__ == '__main__':
     print(evaluer([1,2,3],2))
