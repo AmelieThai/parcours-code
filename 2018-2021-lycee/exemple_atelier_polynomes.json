@@ -1,0 +1,6 @@
+{
+  "source": "atelier_polynomes.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "17\n"
+}
