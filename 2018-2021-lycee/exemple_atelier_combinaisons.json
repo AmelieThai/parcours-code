@@ -1,0 +1,6 @@
+{
+  "source": "atelier_combinaisons.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "120\n"
+}
