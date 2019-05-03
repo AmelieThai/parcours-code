@@ -13,5 +13,9 @@ def diviseurs(n):
     return petits+grands[::-1]
 
 
+def est_parfait(n):
+    return sum(diviseurs(n)[:-1])==n
+
+
 if __name__ == '__main__':
     print(diviseurs(12))
