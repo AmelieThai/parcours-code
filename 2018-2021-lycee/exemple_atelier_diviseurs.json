@@ -1,0 +1,6 @@
+{
+  "source": "atelier_diviseurs.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "[1, 2, 3, 4, 6, 12]\n"
+}
