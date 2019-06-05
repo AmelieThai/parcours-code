@@ -6,5 +6,18 @@ def etape(n):
     return n//2 if n%2==0 else 3*n+1
 
 
+def trajectoire(n,max_etapes=1000):
+    """Inclure le point de départ et 1 ; échouer si 1 n'est pas atteint à temps."""
+    etape(n)
+    if isinstance(max_etapes,bool) or not isinstance(max_etapes,int) or max_etapes<0:
+        raise ValueError('Limite entière non négative requise.')
+    termes=[n]
+    for _ in range(max_etapes):
+        if n==1: return termes
+        n=etape(n); termes.append(n)
+    if n==1: return termes
+    raise RuntimeError('Limite atteinte avant le terme 1.')
+
+
 if __name__ == '__main__':
     print(etape(7))
