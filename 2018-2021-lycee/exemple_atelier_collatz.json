@@ -1,0 +1,6 @@
+{
+  "source": "atelier_collatz.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "22\n"
+}
