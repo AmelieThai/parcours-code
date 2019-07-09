@@ -9,5 +9,12 @@ def signature(texte):
     return ''.join(sorted(c for c in normalise if c.isalpha()))
 
 
+def groupes(mots):
+    """Retourner les groupes d'au moins deux mots, dans l'ordre d'apparition."""
+    index={}
+    for mot in mots: index.setdefault(signature(mot),[]).append(mot)
+    return [groupe for groupe in index.values() if len(groupe)>1]
+
+
 if __name__ == '__main__':
     print(signature('Écouter !'))
