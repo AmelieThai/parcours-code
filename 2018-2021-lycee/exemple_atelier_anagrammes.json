@@ -1,0 +1,6 @@
+{
+  "source": "atelier_anagrammes.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "ceeortu\n"
+}
