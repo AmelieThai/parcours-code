@@ -11,5 +11,10 @@ def chiffrer(texte,decalage):
     return ''.join(sortie)
 
 
+def candidats(texte):
+    """Associer chaque clé de chiffrement 0..25 au texte déchiffré correspondant."""
+    return {cle:chiffrer(texte,-cle) for cle in range(26)}
+
+
 if __name__ == '__main__':
     print(chiffrer('Az !',3))
