@@ -1,0 +1,6 @@
+{
+  "source": "atelier_compressions_rle.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "[('a', 3), ('b', 2)]\n"
+}
