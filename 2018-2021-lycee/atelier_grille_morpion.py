@@ -16,5 +16,19 @@ def gagnant(grille):
     return next(iter(gagnants)) if gagnants else None
 
 
+def coups_gagnants(grille,joueur):
+    if joueur not in ('X','O'): raise ValueError('Joueur X ou O requis.')
+    g=_grille(grille)
+    if gagnant(g) is not None: return []
+    coups=[]
+    for i in range(3):
+        for j in range(3):
+            if g[i][j]=='':
+                g[i][j]=joueur
+                if gagnant(g)==joueur: coups.append((i,j))
+                g[i][j]=''
+    return coups
+
+
 if __name__ == '__main__':
     print(gagnant([['X','X','X'],['','',''],['','','']]))
