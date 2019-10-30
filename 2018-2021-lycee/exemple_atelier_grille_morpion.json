@@ -1,0 +1,6 @@
+{
+  "source": "atelier_grille_morpion.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "X\n"
+}
