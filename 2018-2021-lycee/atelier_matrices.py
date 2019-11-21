@@ -15,5 +15,12 @@ def transposee(matrice):
     return [list(colonne) for colonne in zip(*lignes)] if lignes else []
 
 
+def multiplier(a,b):
+    a,b=_matrice(a),_matrice(b)
+    if not a or not b or len(a[0])!=len(b): raise ValueError('Matrices non vides de dimensions compatibles requises.')
+    colonnes=transposee(b)
+    return [[sum(x*y for x,y in zip(ligne,colonne)) for colonne in colonnes] for ligne in a]
+
+
 if __name__ == '__main__':
     print(transposee([[1,2],[3,4]]))
