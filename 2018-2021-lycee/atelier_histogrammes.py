@@ -22,5 +22,12 @@ def compter(valeurs,bornes):
     return effectifs
 
 
+def densites(valeurs,bornes):
+    valeurs,bornes=list(valeurs),list(bornes)
+    effectifs=compter(valeurs,bornes)
+    if not valeurs: raise ValueError('Un histogramme de densité exige des données.')
+    return [n/(len(valeurs)*(b-a)) for n,a,b in zip(effectifs,bornes,bornes[1:])]
+
+
 if __name__ == '__main__':
     print(compter([0,1,2,3],[0,2,4]))
