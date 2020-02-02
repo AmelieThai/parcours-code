@@ -1,0 +1,6 @@
+{
+  "source": "atelier_histogrammes.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "[2, 2]\n"
+}
