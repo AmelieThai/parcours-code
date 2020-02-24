@@ -14,5 +14,14 @@ def mediane(valeurs):
     return v[milieu] if len(v)%2 else (v[milieu-1]+v[milieu])/2
 
 
+def quantile(valeurs,p):
+    """Convention : rang (n-1)*p et interpolation linéaire, pour 0 <= p <= 1."""
+    v=_trier(valeurs)
+    if isinstance(p,bool) or not isinstance(p,(int,float)) or not math.isfinite(p) or not 0<=p<=1:
+        raise ValueError('Probabilité finie entre 0 et 1 requise.')
+    rang=(len(v)-1)*p; bas=math.floor(rang); haut=math.ceil(rang); fraction=rang-bas
+    return (1-fraction)*v[bas]+fraction*v[haut]
+
+
 if __name__ == '__main__':
     print(mediane([9,1,3,5]))
