@@ -16,5 +16,15 @@ def quotas(effectifs,n):
     return resultats
 
 
+def echantillonner(groupes,n,graine=0):
+    """Retourner un dictionnaire d'échantillons, sans modifier le générateur global."""
+    import random
+    if not isinstance(groupes,dict): raise ValueError('Dictionnaire de strates requis.')
+    groupes={cle:list(groupe) for cle,groupe in groupes.items()}
+    repartition=quotas({cle:len(groupe) for cle,groupe in groupes.items()},n)
+    rng=random.Random(graine)
+    return {cle:rng.sample(groupe,repartition[cle]) for cle,groupe in groupes.items()}
+
+
 if __name__ == '__main__':
     print(quotas({'A':6,'B':4},5))
