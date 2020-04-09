@@ -1,0 +1,6 @@
+{
+  "source": "atelier_echantillons_stratifies.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "{'A': 3, 'B': 2}\n"
+}
