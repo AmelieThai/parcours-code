@@ -14,5 +14,11 @@ def probabilite(rouges,bleues,r,b):
     return Fraction(math.comb(rouges,r)*math.comb(bleues,b),math.comb(rouges+bleues,r+b))
 
 
+def loi_rouges(rouges,bleues,tirages):
+    _entiers(rouges,bleues,tirages)
+    if tirages>rouges+bleues: raise ValueError('Trop de tirages sans remise.')
+    return {r:probabilite(rouges,bleues,r,tirages-r) for r in range(max(0,tirages-bleues),min(rouges,tirages)+1)}
+
+
 if __name__ == '__main__':
     print(probabilite(3,2,1,1))
