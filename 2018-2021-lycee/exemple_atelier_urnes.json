@@ -1,0 +1,6 @@
+{
+  "source": "atelier_urnes.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "3/5\n"
+}
