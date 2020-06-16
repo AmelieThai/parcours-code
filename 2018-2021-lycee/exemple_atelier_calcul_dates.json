@@ -1,0 +1,6 @@
+{
+  "source": "atelier_calcul_dates.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "True\n"
+}
