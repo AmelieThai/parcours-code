@@ -14,5 +14,16 @@ def distance(vitesse,duree):
     return resultat
 
 
+def rencontre(vitesse_a,vitesse_b,separation):
+    """Deux mobiles se rapprochent ; retourner (temps,position depuis A au départ)."""
+    _positifs(vitesse_a,vitesse_b,separation)
+    if separation==0: return 0.0,0.0
+    vitesse_totale=vitesse_a+vitesse_b
+    if vitesse_totale==0 or not math.isfinite(vitesse_totale):
+        raise ValueError('Vitesse de rapprochement positive dans la plage numérique requise.')
+    temps=separation/vitesse_totale
+    return temps,distance(vitesse_a,temps)
+
+
 if __name__ == '__main__':
     print(distance(12,5))
