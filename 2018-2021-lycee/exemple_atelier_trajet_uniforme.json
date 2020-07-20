@@ -1,0 +1,6 @@
+{
+  "source": "atelier_trajet_uniforme.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "60\n"
+}
