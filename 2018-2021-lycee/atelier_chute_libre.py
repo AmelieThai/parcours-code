@@ -11,5 +11,17 @@ def temps_chute(hauteur,g=9.81):
     return temps
 
 
+def trajectoire(hauteur,pas,g=9.81):
+    """Retourner (temps,hauteur,vitesse descendante), impact inclus ; au plus 100001 points."""
+    fin=temps_chute(hauteur,g)
+    if isinstance(pas,bool) or not isinstance(pas,(int,float)) or not math.isfinite(pas) or pas<=0:
+        raise ValueError('Pas fini positif requis.')
+    rapport=fin/pas
+    if not math.isfinite(rapport) or rapport>99999: raise ValueError('Trop de points demandés.')
+    temps=[min(k*pas,fin) for k in range(int(rapport)+1)]
+    if temps[-1]<fin: temps.append(fin)
+    return [(t,0.0 if t==fin else max(0.0,hauteur-g*t*t/2),g*t) for t in temps]
+
+
 if __name__ == '__main__':
     print(temps_chute(20,10))
