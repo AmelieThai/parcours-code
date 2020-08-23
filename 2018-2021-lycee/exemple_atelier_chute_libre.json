@@ -1,0 +1,6 @@
+{
+  "source": "atelier_chute_libre.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "2.0\n"
+}
