@@ -1,0 +1,6 @@
+{
+  "source": "atelier_lecture_json.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "{'nom': 'Amélie'}\n"
+}
