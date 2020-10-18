@@ -17,6 +17,21 @@ def ecrire_mesures(chemin,valeurs):
     return len(valeurs)
 
 
+def lire_moyenne(chemin):
+    valeurs=[]
+    with open(chemin,encoding='utf-8',newline='') as fichier:
+        lecteur=csv.DictReader(fichier)
+        if not lecteur.fieldnames or 'valeur' not in lecteur.fieldnames: raise ValueError('Colonne valeur requise.')
+        for ligne in lecteur:
+            try:
+                valeur=float(ligne['valeur'])
+                if not math.isfinite(valeur): raise ValueError('Valeur non finie.')
+            except (ValueError,TypeError) as erreur: raise ValueError(f'Ligne {lecteur.line_num} invalide.') from erreur
+            valeurs.append(valeur)
+    if not valeurs: raise ValueError('Au moins une mesure requise.')
+    return math.fsum(valeurs)/len(valeurs)
+
+
 if __name__ == '__main__':
     with TemporaryDirectory() as dossier:
         chemin=Path(dossier)/'mesures.csv'
