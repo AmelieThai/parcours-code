@@ -1,0 +1,6 @@
+{
+  "source": "atelier_ecriture_csv.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "2\n"
+}
