@@ -9,5 +9,14 @@ def valider_note(valeur):
     return float(valeur)
 
 
+def nettoyer(valeurs):
+    """Retourner {'valides':[notes], 'rejets':[(indice,valeur),...]} sans mutation."""
+    valides=[]; rejets=[]
+    for indice,valeur in enumerate(valeurs):
+        try: valides.append(valider_note(valeur))
+        except ValueError: rejets.append((indice,valeur))
+    return {'valides':valides,'rejets':rejets}
+
+
 if __name__ == '__main__':
     print(valider_note(12))
