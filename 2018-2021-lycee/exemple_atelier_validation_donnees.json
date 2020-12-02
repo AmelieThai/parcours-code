@@ -1,0 +1,6 @@
+{
+  "source": "atelier_validation_donnees.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "12.0\n"
+}
