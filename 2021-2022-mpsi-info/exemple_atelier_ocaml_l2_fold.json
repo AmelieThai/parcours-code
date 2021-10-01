@@ -1,0 +1,11 @@
+{
+  "source": "atelier_ocaml_l2_fold.ml",
+  "language": "OCaml",
+  "args": [
+    "extension",
+    "2",
+    "-3",
+    "8"
+  ],
+  "expected_stdout": "min=-3 max=8\n"
+}
