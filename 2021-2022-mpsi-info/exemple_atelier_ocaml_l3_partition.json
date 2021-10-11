@@ -1,0 +1,13 @@
+{
+  "source": "atelier_ocaml_l3_partition.ml",
+  "language": "OCaml",
+  "args": [
+    "extension",
+    "3",
+    "4",
+    "1",
+    "3",
+    "2"
+  ],
+  "expected_stdout": "inferieurs=1 2;autres=4 3\n"
+}
