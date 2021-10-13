@@ -1,0 +1,67 @@
+# MPSI, option informatique · 2021–2022
+
+Rétrospective pédagogique **reconstruite le 8 décembre 2026** avec l’aide de Codex. Les dates désignent l’étape d’études confirmée ; les corrigés ont été préparés aujourd’hui et ne sont pas présentés comme des travaux originaux de l’établissement.
+
+**Python 3.10 ou plus**, bibliothèque standard uniquement. Depuis ce dossier :
+
+```sh
+python3 -m unittest discover -s . -p 'test_*.py' -v
+```
+
+Pour chaque exercice, lire la consigne, essayer sa propre solution puis comparer avec le corrigé et les tests. Les tests de chaque exercice peuvent être exécutés séparément dès que son code et son fichier de test sont présents.
+
+## 1. Recherche dichotomique
+
+**Consigne :** dans une liste déjà triée, retrouver le premier indice d'une valeur. Retourner `-1` si elle est absente. Éviter de parcourir toute la liste et gérer les doublons.
+
+**Exemple :** `chercher_premiere([2, 4, 4, 8], 4)` donne `1` ; la recherche de `5` donne `-1`.
+
+**Correction :** [dichotomie.py](dichotomie.py). L'intervalle de recherche est réduit de moitié à chaque tour. On calcule la première position qui pourrait contenir la cible, puis on vérifie sa présence. Coût en temps `O(log n)`, mémoire supplémentaire `O(1)`. La liste triée est une précondition ; la trier ou la valider à chaque recherche changerait le coût total.
+
+**À prolonger :** renvoyer aussi la dernière occurrence et compter les répétitions.
+
+
+**Test isolé :** `python3 -m unittest test_dichotomie -v`.
+
+## 2. Tri fusion
+
+**Consigne :** écrire un tri qui ne modifie pas sa liste d'entrée. Séparer la liste en deux, trier chaque partie, puis fusionner les résultats en conservant tous les doublons.
+
+**Exemple :** `trier([7, -2, 4, 4, 1])` donne `[-2, 1, 4, 4, 7]`.
+
+**Correction :** [tri_fusion.py](tri_fusion.py). La fusion est linéaire et la profondeur du découpage est logarithmique : coût `O(n log n)`. Cette version utilise des tranches et des listes temporaires ; son pic de mémoire auxiliaire est `O(n)`.
+
+**À prolonger :** ajouter un paramètre `key` et vérifier la stabilité sur des objets qui ont la même clé.
+
+
+**Test isolé :** `python3 -m unittest test_tri_fusion -v`.
+
+## 3. Récursivité raisonnable
+
+**Consigne :** calculer `base ** exposant` sans utiliser cet opérateur dans la solution. L'exposant est un entier positif ou nul. Éviter les multiplications répétées une par une et les appels récursifs dupliqués.
+
+**Exemple :** `puissance(3, 13)` donne `1594323` ; `puissance(5, 0)` donne `1`.
+
+**Correction :** [recursivite.py](recursivite.py). Calculer une seule fois la puissance pour la moitié de l'exposant, la multiplier par elle-même, puis corriger si l'exposant est impair. Il y a `O(log exposant)` appels et multiplications. Pour de très grands entiers, une multiplication n'a pas un coût constant ; cette borne compte les opérations arithmétiques.
+
+**À prolonger :** proposer une version itérative, puis prendre en charge les exposants négatifs avec un contrat explicite pour la base nulle.
+
+
+**Test isolé :** `python3 -m unittest test_recursivite -v`.
+
+## 4. Observer la complexité
+
+**Consigne :** comparer une recherche linéaire et une recherche dichotomique sur les mêmes données triées. Mesurer un nombre d'opérations pour plusieurs tailles plutôt qu'un temps isolé.
+
+```sh
+python3 complexite.py
+```
+
+**Correction :** [complexite.py](complexite.py). L'expérience cherche une valeur absente, supérieure au maximum. Elle compte une comparaison logique à trois voies par itération de dichotomie, et une comparaison d'égalité par élément visité en recherche linéaire. Pour `n = 16`, les comptes sont respectivement `16` et `5` ; pour `n = 4096`, `4096` et `13`.
+
+Le modèle rend la tendance reproductible ; il ne mesure ni le temps exact, ni toutes les instructions Python. Une mesure de temps réelle doit utiliser plusieurs répétitions et considérer le coût de préparation des données.
+
+**À prolonger :** ajouter des cibles présentes au début, au milieu et à la fin. Expliquer pourquoi un meilleur cas favorable ne remplace pas une analyse du pire cas.
+
+
+**Test isolé :** `python3 -m unittest test_complexite -v`.
