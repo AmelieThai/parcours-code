@@ -1,0 +1,10 @@
+{
+  "source": "atelier_ocaml_l4_zip.ml",
+  "language": "OCaml",
+  "args": [
+    "extension",
+    "1,2,3",
+    "4,5,6"
+  ],
+  "expected_stdout": "32\n"
+}
