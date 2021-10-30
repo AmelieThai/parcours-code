@@ -1,0 +1,10 @@
+{
+  "source": "atelier_ocaml_l5_ensembles.ml",
+  "language": "OCaml",
+  "args": [
+    "extension",
+    "1,2,2,3",
+    "2,3,4"
+  ],
+  "expected_stdout": "2 3\n"
+}
