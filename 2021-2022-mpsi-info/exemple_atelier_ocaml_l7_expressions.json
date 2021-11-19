@@ -1,0 +1,13 @@
+{
+  "source": "atelier_ocaml_l7_expressions.ml",
+  "language": "OCaml",
+  "args": [
+    "extension",
+    "+",
+    "2",
+    "*",
+    "3",
+    "4"
+  ],
+  "expected_stdout": "valeur=14 avant=2 apres=0\n"
+}
