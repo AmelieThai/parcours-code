@@ -1,0 +1,10 @@
+{
+  "source": "atelier_ocaml_l8_options.ml",
+  "language": "OCaml",
+  "args": [
+    "extension",
+    "18",
+    "2"
+  ],
+  "expected_stdout": "3.000000\n"
+}
