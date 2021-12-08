@@ -1,0 +1,9 @@
+{
+  "source": "atelier_ocaml_l9_pile.ml",
+  "language": "OCaml",
+  "args": [
+    "extension",
+    "a(())b"
+  ],
+  "expected_stdout": "true\n"
+}
