@@ -1,0 +1,11 @@
+{
+  "source": "atelier_ocaml_l10_file.ml",
+  "language": "OCaml",
+  "args": [
+    "extension",
+    "1",
+    "2",
+    "3"
+  ],
+  "expected_stdout": "1 2 3\n"
+}
