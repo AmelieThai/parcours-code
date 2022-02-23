@@ -1,0 +1,13 @@
+{
+  "source": "atelier_ocaml_equilibrage_arbre.ml",
+  "language": "OCaml",
+  "args": [
+    "extension",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "expected_stdout": "avant=5 apres=3\n"
+}
