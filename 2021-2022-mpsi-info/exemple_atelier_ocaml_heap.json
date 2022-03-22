@@ -1,0 +1,12 @@
+{
+  "source": "atelier_ocaml_heap.ml",
+  "language": "OCaml",
+  "args": [
+    "extension",
+    "4",
+    "-2",
+    "3",
+    "3"
+  ],
+  "expected_stdout": "-2 3 3 4\n"
+}
