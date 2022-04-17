@@ -1,0 +1,10 @@
+{
+  "source": "atelier_ocaml_files_priorite.ml",
+  "language": "OCaml",
+  "args": [
+    "extension",
+    "3,1",
+    "4,2,2"
+  ],
+  "expected_stdout": "1 2 2 3 4\n"
+}
