@@ -1,0 +1,10 @@
+{
+  "source": "atelier_ocaml_lcs.ml",
+  "language": "OCaml",
+  "args": [
+    "extension",
+    "ABC",
+    "ADC"
+  ],
+  "expected_stdout": "AC\n"
+}
