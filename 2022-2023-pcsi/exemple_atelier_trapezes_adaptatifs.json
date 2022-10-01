@@ -1,0 +1,11 @@
+{
+  "source": "atelier_trapezes_adaptatifs.py",
+  "language": "Python",
+  "args": [
+    "extension",
+    "0",
+    "1",
+    "1e-8"
+  ],
+  "expected_stdout": "0.333333\n"
+}
