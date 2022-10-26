@@ -1,0 +1,10 @@
+{
+  "source": "atelier_secante.py",
+  "language": "Python",
+  "args": [
+    "extension",
+    "0",
+    "2"
+  ],
+  "expected_stdout": "1.414214\n"
+}
