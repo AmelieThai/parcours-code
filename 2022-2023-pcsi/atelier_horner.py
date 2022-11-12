@@ -10,13 +10,20 @@ def horner(coefficients,x):
     for c in coefficients: valeur=valeur*x+c
     return valeur
 
+def horner_derivee(coefficients,x):
+    horner(coefficients,x)
+    valeur,derivee=0.0,0.0
+    for c in coefficients: derivee=derivee*x+valeur; valeur=valeur*x+c
+    return valeur,derivee
+
 
 def main():
     try:
         mode, *args = sys.argv[1:]
         if mode == "base":
             coeffs=list(map(float,args[0].split(","))); print(f"{horner(coeffs,float(args[1])):.6f}")
-
+        elif mode == "extension":
+            coeffs=list(map(float,args[0].split(","))); v,d=horner_derivee(coeffs,float(args[1])); print(f"valeur={v:.6f} derivee={d:.6f}")
         else:
             raise ValueError("mode base ou extension requis")
     except (ValueError, TypeError, ZeroDivisionError, OverflowError, IndexError) as error:
