@@ -1,0 +1,10 @@
+{
+  "source": "atelier_horner.py",
+  "language": "Python",
+  "args": [
+    "extension",
+    "2,3,1",
+    "2"
+  ],
+  "expected_stdout": "valeur=15.000000 derivee=11.000000\n"
+}
