@@ -10,13 +10,23 @@ def somme_naive(valeurs):
     for x in valeurs: total+=x
     return total
 
+def somme_compensee(valeurs):
+    somme_naive(valeurs)
+    total,correction=0.0,0.0
+    for x in valeurs:
+        nouveau=total+x
+        correction+=(total-nouveau)+x if abs(total)>=abs(x) else (x-nouveau)+total
+        total=nouveau
+    return total+correction
+
 
 def main():
     try:
         mode, *args = sys.argv[1:]
         if mode == "base":
             print(f"{somme_naive(list(map(float,args))):.6f}")
-
+        elif mode == "extension":
+            print(f"{somme_compensee(list(map(float,args))):.6f}")
         else:
             raise ValueError("mode base ou extension requis")
     except (ValueError, TypeError, ZeroDivisionError, OverflowError, IndexError) as error:
