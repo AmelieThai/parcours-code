@@ -1,0 +1,11 @@
+{
+  "source": "atelier_erreurs_arrondi.py",
+  "language": "Python",
+  "args": [
+    "extension",
+    "1e16",
+    "1",
+    "-1e16"
+  ],
+  "expected_stdout": "1.000000\n"
+}
