@@ -6,8 +6,8 @@ import sys
 import tempfile
 import unittest
 
-class AtelierTests(unittest.TestCase):
 
+class AtelierTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
@@ -18,16 +18,24 @@ class AtelierTests(unittest.TestCase):
         cls.source = directory / filename
 
     def lancer(self, arguments):
-        return subprocess.run([sys.executable, str(self.source)] + arguments, cwd=self.temp.name, text=True, capture_output=True)
+        return subprocess.run([sys.executable, str(self.source)] + arguments, cwd=self.temp.name,
+                              text=True, capture_output=True)
 
     def test_01_base(self):
         for arguments, code, output in [(['base', '1,2,3', '3,5,7'], 0, 'a=2.000000 b=1.000000\n')]:
             with self.subTest(arguments=arguments):
                 result = self.lancer(arguments)
                 self.assertEqual(result.returncode, code, result.stderr)
-                if output is not None:
-                    self.assertEqual(result.stdout, output)
-                if code:
-                    self.assertIn('Erreur', result.stderr)
-if __name__ == '__main__':
+                if output is not None: self.assertEqual(result.stdout, output)
+                if code: self.assertIn("Erreur", result.stderr)
+
+    def test_02_base(self):
+        for arguments, code, output in [(['base', '1,1', '2,3'], 2, None), (['base', '1', '2'], 2, None)]:
+            with self.subTest(arguments=arguments):
+                result = self.lancer(arguments)
+                self.assertEqual(result.returncode, code, result.stderr)
+                if output is not None: self.assertEqual(result.stdout, output)
+                if code: self.assertIn("Erreur", result.stderr)
+
+if __name__ == "__main__":
     unittest.main()
