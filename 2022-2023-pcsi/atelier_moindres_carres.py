@@ -12,13 +12,21 @@ def ajuster(x,y):
     a=math.fsum((t-mx)*(v-my) for t,v in zip(x,y))/variance
     return a,my-a*mx
 
+def ajuster_pondere(x,y,poids):
+    ajuster(x,y)
+    if len(poids)!=len(x) or any(not math.isfinite(p) or p<=0 for p in poids): raise ValueError("poids positifs requis")
+    somme=math.fsum(poids); mx=math.fsum(p*t for p,t in zip(poids,x))/somme; my=math.fsum(p*v for p,v in zip(poids,y))/somme
+    a=math.fsum(p*(t-mx)*(v-my) for p,t,v in zip(poids,x,y))/math.fsum(p*(t-mx)**2 for p,t in zip(poids,x))
+    return a,my-a*mx
+
 
 def main():
     try:
         mode, *args = sys.argv[1:]
         if mode == "base":
             x,y=[list(map(float,s.split(","))) for s in args]; a,b=ajuster(x,y); print(f"a={a:.6f} b={b:.6f}")
-
+        elif mode == "extension":
+            x,y,p=[list(map(float,s.split(","))) for s in args]; a,b=ajuster_pondere(x,y,p); print(f"a={a:.6f} b={b:.6f}")
         else:
             raise ValueError("mode base ou extension requis")
     except (ValueError, TypeError, ZeroDivisionError, OverflowError, IndexError) as error:
