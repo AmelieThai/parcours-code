@@ -1,0 +1,11 @@
+{
+  "source": "atelier_moindres_carres.py",
+  "language": "Python",
+  "args": [
+    "extension",
+    "0,1,2",
+    "0,2,2",
+    "1,2,1"
+  ],
+  "expected_stdout": "a=1.000000 b=0.500000\n"
+}
