@@ -6,8 +6,8 @@ import sys
 import tempfile
 import unittest
 
-class AtelierTests(unittest.TestCase):
 
+class AtelierTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
@@ -18,36 +18,40 @@ class AtelierTests(unittest.TestCase):
         cls.source = directory / filename
 
     def lancer(self, arguments):
-        return subprocess.run([sys.executable, str(self.source)] + arguments, cwd=self.temp.name, text=True, capture_output=True)
+        return subprocess.run([sys.executable, str(self.source)] + arguments, cwd=self.temp.name,
+                              text=True, capture_output=True)
 
     def test_01_base(self):
         for arguments, code, output in [(['base', '1', '1'], 0, '-9.810000\n')]:
             with self.subTest(arguments=arguments):
                 result = self.lancer(arguments)
                 self.assertEqual(result.returncode, code, result.stderr)
-                if output is not None:
-                    self.assertEqual(result.stdout, output)
-                if code:
-                    self.assertIn('Erreur', result.stderr)
+                if output is not None: self.assertEqual(result.stdout, output)
+                if code: self.assertIn("Erreur", result.stderr)
 
     def test_02_base(self):
         for arguments, code, output in [(['base', '0', '1'], 0, '-0.000000\n'), (['base', '1', '0'], 2, None)]:
             with self.subTest(arguments=arguments):
                 result = self.lancer(arguments)
                 self.assertEqual(result.returncode, code, result.stderr)
-                if output is not None:
-                    self.assertEqual(result.stdout, output)
-                if code:
-                    self.assertIn('Erreur', result.stderr)
+                if output is not None: self.assertEqual(result.stdout, output)
+                if code: self.assertIn("Erreur", result.stderr)
 
     def test_03_extension(self):
         for arguments, code, output in [(['extension', '1.5707963267948966', '1'], 0, '-9.810000\n')]:
             with self.subTest(arguments=arguments):
                 result = self.lancer(arguments)
                 self.assertEqual(result.returncode, code, result.stderr)
-                if output is not None:
-                    self.assertEqual(result.stdout, output)
-                if code:
-                    self.assertIn('Erreur', result.stderr)
-if __name__ == '__main__':
+                if output is not None: self.assertEqual(result.stdout, output)
+                if code: self.assertIn("Erreur", result.stderr)
+
+    def test_04_extension(self):
+        for arguments, code, output in [(['extension', '0', '2'], 0, '-0.000000\n'), (['extension', 'nan', '1'], 2, None)]:
+            with self.subTest(arguments=arguments):
+                result = self.lancer(arguments)
+                self.assertEqual(result.returncode, code, result.stderr)
+                if output is not None: self.assertEqual(result.stdout, output)
+                if code: self.assertIn("Erreur", result.stderr)
+
+if __name__ == "__main__":
     unittest.main()
