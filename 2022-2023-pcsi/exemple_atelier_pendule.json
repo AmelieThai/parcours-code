@@ -1,0 +1,10 @@
+{
+  "source": "atelier_pendule.py",
+  "language": "Python",
+  "args": [
+    "extension",
+    "1.5707963267948966",
+    "1"
+  ],
+  "expected_stdout": "-9.810000\n"
+}
