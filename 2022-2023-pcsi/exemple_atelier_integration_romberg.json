@@ -1,0 +1,11 @@
+{
+  "source": "atelier_integration_romberg.py",
+  "language": "Python",
+  "args": [
+    "extension",
+    "0",
+    "1",
+    "3"
+  ],
+  "expected_stdout": "0.333333\n"
+}
