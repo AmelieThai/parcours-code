@@ -15,13 +15,21 @@ def racine_positive(x,n):
         if haut-bas<=1e-12*max(1,milieu): break
     return (bas+haut)/2
 
+def racine_signee(x,n):
+    if not isinstance(n,int) or n<=0: raise ValueError("ordre positif entier requis")
+    if x<0:
+        if n%2==0: raise ValueError("racine réelle négative impossible pour un ordre pair")
+        return -racine_positive(-x,n)
+    return racine_positive(x,n)
+
 
 def main():
     try:
         mode, *args = sys.argv[1:]
         if mode == "base":
             print(f"{racine_positive(float(args[0]),int(args[1])):.6f}")
-
+        elif mode == "extension":
+            print(f"{racine_signee(float(args[0]),int(args[1])):.6f}")
         else:
             raise ValueError("mode base ou extension requis")
     except (ValueError, TypeError, ZeroDivisionError, OverflowError, IndexError) as error:
