@@ -17,13 +17,21 @@ def inferieur(A,b):
     for i in range(n): x[i]=(b[i]-math.fsum(A[i][j]*x[j] for j in range(i)))/A[i][i]
     return x
 
+def superieur(A,b):
+    n=verifier(A,b)
+    if any(A[i][j]!=0 for i in range(n) for j in range(i)): raise ValueError("matrice non triangulaire supérieure")
+    x=[0.0]*n
+    for i in range(n-1,-1,-1): x[i]=(b[i]-math.fsum(A[i][j]*x[j] for j in range(i+1,n)))/A[i][i]
+    return x
+
 
 def main():
     try:
         mode, *args = sys.argv[1:]
         if mode == "base":
             A=[list(map(float,l.split(","))) for l in args[0].split(";")]; b=list(map(float,args[1].split(","))); print(" ".join(f"{v:.6f}" for v in inferieur(A,b)))
-
+        elif mode == "extension":
+            A=[list(map(float,l.split(","))) for l in args[0].split(";")]; b=list(map(float,args[1].split(","))); print(" ".join(f"{v:.6f}" for v in superieur(A,b)))
         else:
             raise ValueError("mode base ou extension requis")
     except (ValueError, TypeError, ZeroDivisionError, OverflowError, IndexError) as error:
