@@ -1,0 +1,10 @@
+{
+  "source": "atelier_systeme_triangulaire.py",
+  "language": "Python",
+  "args": [
+    "extension",
+    "2,1;0,3",
+    "4,6"
+  ],
+  "expected_stdout": "1.000000 2.000000\n"
+}
