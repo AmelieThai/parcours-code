@@ -1,0 +1,11 @@
+{
+  "source": "atelier_filtre_exponentiel.py",
+  "language": "Python",
+  "args": [
+    "extension",
+    "0,2",
+    "0,1",
+    "1"
+  ],
+  "expected_stdout": "0.000000 1.264241\n"
+}
