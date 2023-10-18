@@ -18,13 +18,17 @@ def montrer(z):
     r=0.0 if abs(z.real)<1e-10 else z.real; i=0.0 if abs(z.imag)<1e-10 else z.imag
     return f"{r:.6f},{i:.6f}"
 
+def inverse(spectre):
+    return [z.conjugate()/len(spectre) for z in fft([complex(v).conjugate() for v in spectre])]
+
 
 def main():
     try:
         mode, *args = sys.argv[1:]
         if mode == "base":
             xs=[complex(s) for s in args]; print(" ".join(montrer(z) for z in fft(xs)))
-
+        elif mode == "extension":
+            xs=[complex(s) for s in args]; print(" ".join(montrer(z) for z in inverse(xs)))
         else:
             raise ValueError("mode base ou extension requis")
     except (ValueError, TypeError, ZeroDivisionError, OverflowError, IndexError) as error:
