@@ -1,0 +1,12 @@
+{
+  "source": "atelier_fft_radix2.py",
+  "language": "Python",
+  "args": [
+    "extension",
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "expected_stdout": "1.000000,0.000000 0.000000,0.000000 0.000000,0.000000 0.000000,0.000000\n"
+}
