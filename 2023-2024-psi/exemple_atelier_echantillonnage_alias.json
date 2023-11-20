@@ -1,0 +1,10 @@
+{
+  "source": "atelier_echantillonnage_alias.py",
+  "language": "Python",
+  "args": [
+    "extension",
+    "9",
+    "8"
+  ],
+  "expected_stdout": "1.000000\n"
+}
