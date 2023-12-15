@@ -1,0 +1,10 @@
+{
+  "source": "atelier_energie_signal.py",
+  "language": "Python",
+  "args": [
+    "extension",
+    "3",
+    "-3"
+  ],
+  "expected_stdout": "3.000000\n"
+}
