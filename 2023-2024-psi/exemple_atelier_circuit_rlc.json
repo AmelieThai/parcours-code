@@ -1,0 +1,6 @@
+{
+  "source": "atelier_circuit_rlc.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "0.540302\n"
+}
