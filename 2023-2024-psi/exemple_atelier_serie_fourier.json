@@ -1,0 +1,6 @@
+{
+  "source": "atelier_serie_fourier.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "1.103474\n"
+}
