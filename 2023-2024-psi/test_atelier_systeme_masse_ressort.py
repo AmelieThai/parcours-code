@@ -1,0 +1,12 @@
+import math
+import random
+import unittest
+import atelier_systeme_masse_ressort as m
+
+class AtelierTests(unittest.TestCase):
+
+    def test_01_base_reference(self):
+        self.assertEqual(m.acceleration(2, 3, 2), -3)
+        self.assertEqual(m.energie(2, 1, 3, 2), 7)
+if __name__ == '__main__':
+    unittest.main()
