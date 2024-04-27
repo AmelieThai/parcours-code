@@ -1,0 +1,6 @@
+{
+  "source": "atelier_systeme_masse_ressort.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "0.540299\n"
+}
