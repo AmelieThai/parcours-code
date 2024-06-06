@@ -1,0 +1,6 @@
+{
+  "source": "atelier_signal_bruite.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "3.0103\n"
+}
