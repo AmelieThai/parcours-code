@@ -37,11 +37,12 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
     *a=(int)v[0]; *b=(int)v[1]; *w=(int)v[2]; return 1;
 }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"trace")!=0) { return erreur(); }
+    if(strcmp(mode,"trace")!=0 && strcmp(mode,"transpose")!=0) { return erreur(); }
     int n,v[64],i;
     if(argc<3 || !lire(argv[2],1,8,&n) || argc!=3+n*n) { return erreur(); }
     for(i=0;i<n*n;i++) { if(!lire(argv[3+i],-1000000,1000000,&v[i])) { return erreur(); } }
@@ -50,6 +51,6 @@ int main(int argc,char **argv) {
         long long total=0; for(i=0;i<n;i++) { total+=v[i*n+i]; } printf("trace=%lld\n",total);
         return 0;
     }
-
+    { int j; for(i=0;i<n;i++) { for(j=0;j<n;j++) { if(j) { putchar(','); } printf("%d",v[j*n+i]); } putchar('\n'); } }
     return 0;
 }
