@@ -38,11 +38,13 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 }
 void insertion(int *v,int n) { int i; for(i=1;i<n;i++) { int x=v[i],j=i; while(j>0 && v[j-1]>x) { v[j]=v[j-1]; j--; } v[j]=x; } }
 
+long long inversions(const int *v,int n) { int i,j; long long total=0; for(i=0;i<n;i++) { for(j=i+1;j<n;j++) { if(v[i]>v[j]) { total++; } } } return total; }
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"tri")!=0) { return erreur(); }
+    if(strcmp(mode,"tri")!=0 && strcmp(mode,"inversions")!=0) { return erreur(); }
     int v[256],n;
     if(!charger(argc,argv,2,v,&n)) { return erreur(); }
 
@@ -50,6 +52,6 @@ int main(int argc,char **argv) {
         insertion(v,n); affiche_i(v,n);
         return 0;
     }
-
+    printf("inversions=%lld\n",inversions(v,n));
     return 0;
 }
