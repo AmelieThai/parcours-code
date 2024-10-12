@@ -1,0 +1,11 @@
+{
+  "source": "atelier_c_tri_insertion.c",
+  "language": "C",
+  "args": [
+    "inversions",
+    3,
+    2,
+    1
+  ],
+  "expected_stdout": "inversions=3\n"
+}
