@@ -39,11 +39,13 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 int partition(int *v,int a,int b) { int pivot=v[b],i=a,j; for(j=a;j<b;j++) { if(v[j]<pivot) { int t=v[i]; v[i++]=v[j]; v[j]=t; } } { int t=v[i]; v[i]=v[b]; v[b]=t; } return i; }
 void rapide(int *v,int a,int b) { if(a<b) { int p=partition(v,a,b); rapide(v,a,p-1); rapide(v,p+1,b); } }
 
+int selection(int *v,int n,int k) { int a=0,b=n-1; while(a<=b) { int p=partition(v,a,b); if(p==k) { return v[p]; } if(p<k) { a=p+1; } else { b=p-1; } } return 0; }
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"tri")!=0) { return erreur(); }
+    if(strcmp(mode,"tri")!=0 && strcmp(mode,"selection")!=0) { return erreur(); }
     int v[256],n,k=0,debut=2;
     if(strcmp(mode,"selection")==0) { if(argc<3 || !lire(argv[2],0,255,&k)) { return erreur(); } debut=3; }
     if(!charger(argc,argv,debut,v,&n)) { return erreur(); }
@@ -52,6 +54,6 @@ int main(int argc,char **argv) {
         rapide(v,0,n-1); affiche_i(v,n);
         return 0;
     }
-
+    if(k>=n) { return erreur(); } printf("valeur=%d\n",selection(v,n,k));
     return 0;
 }
