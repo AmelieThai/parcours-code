@@ -37,11 +37,12 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
     *a=(int)v[0]; *b=(int)v[1]; *w=(int)v[2]; return 1;
 }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"chercher")!=0) { return erreur(); }
+    if(strcmp(mode,"chercher")!=0 && strcmp(mode,"compter")!=0) { return erreur(); }
     const char *texte,*motif; size_t n,m;
     if(argc!=4) { return erreur(); } texte=argv[2]; motif=argv[3]; n=strlen(texte); m=strlen(motif);
     if(n>4096 || m>4096) { return erreur(); }
@@ -50,6 +51,6 @@ int main(int argc,char **argv) {
         const char *p=strstr(texte,motif); printf("indice=%ld\n",p?(long)(p-texte):-1L);
         return 0;
     }
-
+    { size_t i,total=0; for(i=0;i<=n;i++) { if(m<=n-i && strncmp(texte+i,motif,m)==0) { total++; } } printf("occurrences=%zu\n",total); }
     return 0;
 }
