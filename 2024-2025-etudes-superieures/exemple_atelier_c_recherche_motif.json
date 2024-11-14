@@ -1,0 +1,10 @@
+{
+  "source": "atelier_c_recherche_motif.c",
+  "language": "C",
+  "args": [
+    "compter",
+    "aaaa",
+    "aa"
+  ],
+  "expected_stdout": "occurrences=3\n"
+}
