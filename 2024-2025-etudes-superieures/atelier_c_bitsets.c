@@ -37,11 +37,12 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
     *a=(int)v[0]; *b=(int)v[1]; *w=(int)v[2]; return 1;
 }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"contenir")!=0) { return erreur(); }
+    if(strcmp(mode,"contenir")!=0 && strcmp(mode,"union")!=0) { return erreur(); }
     int a,b;
     if(argc!=4 || !lire(argv[2],0,65535,&a) || !lire(argv[3],0,65535,&b)) { return erreur(); }
 
@@ -49,6 +50,6 @@ int main(int argc,char **argv) {
         if(b>15) { return erreur(); } printf("present=%u\n",((unsigned int)a>>(unsigned int)b)&1U);
         return 0;
     }
-
+    printf("masque=%u\n",(unsigned int)a|(unsigned int)b);
     return 0;
 }
