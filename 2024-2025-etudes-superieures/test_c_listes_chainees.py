@@ -1,0 +1,46 @@
+"""Compile et vérifie le programme C11 autonome en dossier temporaire."""
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+
+class ProgrammeCTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temporaire = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temporaire.cleanup)
+        cls.dossier = Path(cls.temporaire.name)
+        source = Path(__file__).with_name("c_listes_chainees.c")
+        shutil.copy2(source, cls.dossier / source.name)
+        cls.executable = cls.dossier / "c_listes_chainees"
+        compilation = subprocess.run(
+            ["cc", "-std=c11", "-Wall", "-Wextra", "-Werror", "-pedantic",
+             source.name, "-o", str(cls.executable)],
+            cwd=cls.dossier, text=True, capture_output=True, check=False)
+        if compilation.returncode:
+            raise AssertionError(compilation.stdout + compilation.stderr)
+
+    def executer(self, *arguments):
+        return subprocess.run(
+            [str(self.executable), *(str(a) for a in arguments)],
+            cwd=self.dossier, text=True, capture_output=True, check=False)
+
+    def test_insertion_en_tete(self):
+        resultat = self.executer(1, 2, 3)
+        self.assertEqual(resultat.returncode, 0)
+        self.assertEqual(resultat.stdout, "liste=3,2,1 taille=3\n")
+
+    def test_vide_singleton_et_doublons(self):
+        self.assertEqual(self.executer().stdout, "liste= taille=0\n")
+        self.assertEqual(self.executer(-4).stdout, "liste=-4 taille=1\n")
+        self.assertEqual(self.executer(2, 2).stdout, "liste=2,2 taille=2\n")
+
+    def test_erreur_apres_allocation(self):
+        for arguments in [(1, 2, "x"), (1, 2, "1000001"), ("999999999999999999999",)]:
+            with self.subTest(arguments=arguments):
+                self.assertEqual(self.executer(*arguments).returncode, 2)
+
+if __name__ == "__main__":
+    unittest.main()
