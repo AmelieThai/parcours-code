@@ -1,0 +1,10 @@
+{
+  "source": "atelier_c_bitsets.c",
+  "language": "C",
+  "args": [
+    "union",
+    10,
+    5
+  ],
+  "expected_stdout": "masque=15\n"
+}
