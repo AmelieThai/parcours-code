@@ -41,11 +41,12 @@ int enfiler(File *f,int x) { if(f->taille==f->capacite) { return 0; } f->v[(f->t
 int defiler(File *f,int *x) { if(!f->taille) { return 0; } *x=f->v[f->tete]; f->tete=(f->tete+1)%f->capacite; f->taille--; return 1; }
 void afficher_file(const File *f) { int i; for(i=0;i<f->taille;i++) { if(i) { putchar(','); } printf("%d",f->v[(f->tete+i)%f->capacite]); } putchar('\n'); }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"file")!=0) { return erreur(); }
+    if(strcmp(mode,"file")!=0 && strcmp(mode,"rotation")!=0) { return erreur(); }
     File f={{0},0,0,0}; int v[256],n,i,debut=3,rotations=0;
     if(argc<3 || !lire(argv[2],1,128,&f.capacite)) { return erreur(); }
     if(strcmp(mode,"rotation")==0) { if(argc<4 || !lire(argv[3],0,10000,&rotations)) { return erreur(); } debut=4; }
@@ -56,6 +57,6 @@ int main(int argc,char **argv) {
         afficher_file(&f);
         return 0;
     }
-
+    for(i=0;i<rotations && f.taille;i++) { int x; if(!defiler(&f,&x) || !enfiler(&f,x)) { return erreur(); } } afficher_file(&f);
     return 0;
 }
