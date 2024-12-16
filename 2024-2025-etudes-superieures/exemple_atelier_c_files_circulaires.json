@@ -1,0 +1,13 @@
+{
+  "source": "atelier_c_files_circulaires.c",
+  "language": "C",
+  "args": [
+    "rotation",
+    3,
+    2,
+    1,
+    2,
+    3
+  ],
+  "expected_stdout": "3,1,2\n"
+}
