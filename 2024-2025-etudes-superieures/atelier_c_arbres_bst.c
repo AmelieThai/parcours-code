@@ -41,11 +41,13 @@ int inserer(Noeud **r,int x) { while(*r) { if(x==(*r)->x) { return 1; } r=x<(*r)
 int contient(const Noeud *r,int x) { while(r && r->x!=x) { r=x<r->x?r->g:r->d; } return r!=NULL; }
 void liberer_arbre(Noeud *r) { if(r) { liberer_arbre(r->g); liberer_arbre(r->d); free(r); } }
 
+void parcours(const Noeud *r,int *premier) { if(r) { parcours(r->g,premier); if(!*premier) { putchar(','); } printf("%d",r->x); *premier=0; parcours(r->d,premier); } }
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"chercher")!=0) { return erreur(); }
+    if(strcmp(mode,"chercher")!=0 && strcmp(mode,"parcours")!=0) { return erreur(); }
     Noeud *racine=NULL; int v[256],n,i,cible=0,debut=2;
     if(strcmp(mode,"chercher")==0) { if(argc<3 || !lire(argv[2],-1000000,1000000,&cible)) { return erreur(); } debut=3; }
     if(!charger(argc,argv,debut,v,&n)) { return erreur(); }
@@ -55,6 +57,6 @@ int main(int argc,char **argv) {
         printf("present=%d\n",contient(racine,cible)); liberer_arbre(racine);
         return 0;
     }
-
+    { int premier=1; parcours(racine,&premier); putchar('\n'); liberer_arbre(racine); }
     return 0;
 }
