@@ -39,11 +39,12 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 void pousser(int *h,int *n,int x) { int i=(*n)++; while(i>0 && h[(i-1)/2]>x) { h[i]=h[(i-1)/2]; i=(i-1)/2; } h[i]=x; }
 int extraire(int *h,int *n) { int resultat=h[0],x=h[--*n],i=0; while(2*i+1<*n) { int j=2*i+1; if(j+1<*n && h[j+1]<h[j]) { j++; } if(h[j]>=x) { break; } h[i]=h[j]; i=j; } if(*n) { h[i]=x; } return resultat; }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"minimum")!=0) { return erreur(); }
+    if(strcmp(mode,"minimum")!=0 && strcmp(mode,"trier")!=0) { return erreur(); }
     int v[256],h[256],n,i,taille=0;
     if(!charger(argc,argv,2,v,&n)) { return erreur(); }
     for(i=0;i<n;i++) { pousser(h,&taille,v[i]); }
@@ -52,6 +53,6 @@ int main(int argc,char **argv) {
         if(!taille) { return erreur(); } printf("minimum=%d\n",h[0]);
         return 0;
     }
-
+    for(i=0;i<n;i++) { v[i]=extraire(h,&taille); } affiche_i(v,n);
     return 0;
 }
