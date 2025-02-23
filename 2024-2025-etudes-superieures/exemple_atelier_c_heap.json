@@ -1,0 +1,12 @@
+{
+  "source": "atelier_c_heap.c",
+  "language": "C",
+  "args": [
+    "trier",
+    4,
+    -2,
+    4,
+    3
+  ],
+  "expected_stdout": "-2,3,4,4\n"
+}
