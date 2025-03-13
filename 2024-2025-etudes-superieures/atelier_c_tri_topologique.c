@@ -38,11 +38,12 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 }
 int topologique(const int *adj,int n,int *ordre) { int deg[32]={0},pris[32]={0},i,j,t; for(i=0;i<n;i++) { for(j=0;j<n;j++) { deg[j]+=adj[i*n+j]; } } for(t=0;t<n;t++) { int u=-1; for(i=0;i<n;i++) { if(!pris[i] && deg[i]==0) { u=i; break; } } if(u<0) { return 0; } ordre[t]=u; pris[u]=1; for(j=0;j<n;j++) { if(adj[u*n+j]) { deg[j]--; } } } return 1; }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"ordre")!=0) { return erreur(); }
+    if(strcmp(mode,"ordre")!=0 && strcmp(mode,"niveaux")!=0) { return erreur(); }
     int n,adj[1024]={0},ordre[32],i,a,b,w;
     if(argc<3 || argc>515 || !lire(argv[2],1,32,&n)) { return erreur(); }
     for(i=3;i<argc;i++) { if(!arete(argv[i],n,0,0,&a,&b,&w)) { return erreur(); } adj[a*n+b]=1; }
@@ -52,6 +53,6 @@ int main(int argc,char **argv) {
         affiche_i(ordre,n);
         return 0;
     }
-
+    { int niveau[32]={0},t,j; for(t=0;t<n;t++) { int u=ordre[t]; for(j=0;j<n;j++) { if(adj[u*n+j] && niveau[j]<niveau[u]+1) { niveau[j]=niveau[u]+1; } } } affiche_i(niveau,n); }
     return 0;
 }
