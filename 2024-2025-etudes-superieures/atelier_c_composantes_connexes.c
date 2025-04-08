@@ -38,11 +38,12 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 }
 int composantes(const int *adj,int n,int *labels) { int i,total=0; for(i=0;i<n;i++) { labels[i]=-1; } for(i=0;i<n;i++) { if(labels[i]<0) { int pile[32],taille=0; pile[taille++]=i; labels[i]=total; while(taille) { int u=pile[--taille],v; for(v=0;v<n;v++) { if(adj[u*n+v] && labels[v]<0) { labels[v]=total; pile[taille++]=v; } } } total++; } } return total; }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"compter")!=0) { return erreur(); }
+    if(strcmp(mode,"compter")!=0 && strcmp(mode,"etiquettes")!=0) { return erreur(); }
     int n,adj[1024]={0},labels[32],i,a,b,w,total;
     if(argc<3 || argc>515 || !lire(argv[2],1,32,&n)) { return erreur(); }
     for(i=3;i<argc;i++) { if(!arete(argv[i],n,0,0,&a,&b,&w)) { return erreur(); } adj[a*n+b]=adj[b*n+a]=1; }
@@ -52,6 +53,6 @@ int main(int argc,char **argv) {
         printf("composantes=%d\n",total);
         return 0;
     }
-
+    affiche_i(labels,n);
     return 0;
 }
