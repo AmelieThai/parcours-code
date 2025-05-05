@@ -38,17 +38,19 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 }
 int ecrire_fichier(const char *chemin,const int *v,int n) { FILE *f=fopen(chemin,"wb"); int i; if(!f) { return 0; } for(i=0;i<n;i++) { uint32_t x=(uint32_t)(int32_t)v[i]; unsigned char b[4]; int j; for(j=0;j<4;j++) { b[j]=(unsigned char)(x>>(8*j)); } if(fwrite(b,1,4,f)!=4) { fclose(f); return 0; } } return fclose(f)==0; }
 
+int lire_fichier(const char *chemin) { FILE *f=fopen(chemin,"rb"); unsigned char b[4]; size_t compte; long long valeurs[256]; int n=0; if(!f) { return 0; } while((compte=fread(b,1,4,f))!=0) { uint32_t x; if(compte!=4 || n==256) { fclose(f); return 0; } x=(uint32_t)b[0]|((uint32_t)b[1]<<8)|((uint32_t)b[2]<<16)|((uint32_t)b[3]<<24); valeurs[n++]=x<=INT32_MAX?(long long)x:(long long)x-4294967296LL; } if(ferror(f)) { fclose(f); return 0; } if(fclose(f)!=0) { return 0; } affiche_ll(valeurs,n); return 1; }
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"ecrire")!=0) { return erreur(); }
+    if(strcmp(mode,"ecrire")!=0 && strcmp(mode,"lire")!=0) { return erreur(); }
     if(argc<3) { return erreur(); }
 
     if(strcmp(mode,"ecrire")==0) {
         int v[256],n; if(!charger(argc,argv,3,v,&n) || !ecrire_fichier(argv[2],v,n)) { return erreur(); } printf("ecrits=%d\n",n);
         return 0;
     }
-
+    if(argc!=3 || !lire_fichier(argv[2])) { return erreur(); }
     return 0;
 }
