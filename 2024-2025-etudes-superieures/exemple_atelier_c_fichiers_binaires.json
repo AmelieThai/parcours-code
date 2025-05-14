@@ -1,0 +1,11 @@
+{
+  "source": "atelier_c_fichiers_binaires.c",
+  "language": "C",
+  "args": [
+    "ecrire",
+    "demo.bin",
+    "-2",
+    "4"
+  ],
+  "expected_stdout": "ecrits=2\n"
+}
