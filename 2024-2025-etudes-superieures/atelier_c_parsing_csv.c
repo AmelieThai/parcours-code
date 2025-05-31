@@ -38,11 +38,12 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 }
 int parser_csv(const char *p,int *longueurs,int *n) { *n=0; if(strlen(p)>4096) { return 0; } while(1) { int longueur=0; if(*n==128) { return 0; } if(*p=='"') { int ferme=0; p++; while(*p) { if(*p=='"') { if(p[1]=='"') { longueur++; p+=2; } else { p++; ferme=1; break; } } else { longueur++; p++; } } if(!ferme || (*p && *p!=',')) { return 0; } } else { while(*p && *p!=',') { if(*p=='"' || *p=='\n' || *p=='\r') { return 0; } longueur++; p++; } } longueurs[(*n)++]=longueur; if(!*p) { break; } p++; } return 1; }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"compter")!=0) { return erreur(); }
+    if(strcmp(mode,"compter")!=0 && strcmp(mode,"longueurs")!=0) { return erreur(); }
     int longueurs[128],n;
     if(argc!=3 || !parser_csv(argv[2],longueurs,&n)) { return erreur(); }
 
@@ -50,6 +51,6 @@ int main(int argc,char **argv) {
         printf("champs=%d\n",n);
         return 0;
     }
-
+    affiche_i(longueurs,n);
     return 0;
 }
