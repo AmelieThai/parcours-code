@@ -38,11 +38,12 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 }
 int bellman(int n,int e,const int *a,const int *b,const int *w,int source,long long *d) { int i,t,change; for(i=0;i<n;i++) { d[i]=INF; } d[source]=0; for(t=1;t<n;t++) { change=0; for(i=0;i<e;i++) { if(d[a[i]]!=INF && d[b[i]]>d[a[i]]+w[i]) { d[b[i]]=d[a[i]]+w[i]; change=1; } } if(!change) { break; } } for(i=0;i<e;i++) { if(d[a[i]]!=INF && d[b[i]]>d[a[i]]+w[i]) { return 1; } } return 0; }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"distances")!=0) { return erreur(); }
+    if(strcmp(mode,"distances")!=0 && strcmp(mode,"cycle")!=0) { return erreur(); }
     int n,source,a[512],b[512],w[512],e,i,cycle; long long d[32];
     if(argc<4 || argc>516 || !lire(argv[2],1,32,&n) || !lire(argv[3],0,n-1,&source)) { return erreur(); }
     e=argc-4; for(i=0;i<e;i++) { if(!arete(argv[4+i],n,1,1,&a[i],&b[i],&w[i])) { return erreur(); } }
@@ -52,6 +53,6 @@ int main(int argc,char **argv) {
         if(cycle) { return erreur(); } affiche_ll(d,n);
         return 0;
     }
-
+    printf("cycle=%d\n",cycle);
     return 0;
 }
