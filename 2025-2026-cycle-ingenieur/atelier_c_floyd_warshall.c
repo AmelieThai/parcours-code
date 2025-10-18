@@ -55,11 +55,12 @@ int floyd(long long *d,int n) {
     return 1;
 }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"distances")!=0) { return erreur(); }
+    if(strcmp(mode,"distances")!=0 && strcmp(mode,"diametre")!=0) { return erreur(); }
     int n,i,a,b,w; long long d[1024];
     if(argc<3 || argc>515 || !lire(argv[2],1,32,&n)) { return erreur(); }
     for(i=0;i<n*n;i++) { d[i]=i/n==i%n?0:INF; }
@@ -70,6 +71,6 @@ int main(int argc,char **argv) {
         for(i=0;i<n;i++) { affiche_ll(d+i*n,n); }
         return 0;
     }
-
+    { long long maximum=0; for(i=0;i<n*n;i++) { if(d[i]==INF) { return erreur(); } if(d[i]>maximum) { maximum=d[i]; } } printf("diametre=%lld\n",maximum); }
     return 0;
 }
