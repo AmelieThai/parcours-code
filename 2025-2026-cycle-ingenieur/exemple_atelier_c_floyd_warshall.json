@@ -1,0 +1,11 @@
+{
+  "source": "atelier_c_floyd_warshall.c",
+  "language": "C",
+  "args": [
+    "diametre",
+    2,
+    "0:1:2",
+    "1:0:3"
+  ],
+  "expected_stdout": "diametre=3\n"
+}
