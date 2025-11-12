@@ -38,11 +38,12 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 }
 int prim(const long long *adj,int n,int *parent,long long *total) { long long cout[32]; int pris[32]={0},i,t; for(i=0;i<n;i++) { cout[i]=INF; parent[i]=-1; } cout[0]=0; *total=0; for(t=0;t<n;t++) { int u=-1; for(i=0;i<n;i++) { if(!pris[i] && (u<0 || cout[i]<cout[u])) { u=i; } } if(u<0 || cout[u]==INF) { return 0; } pris[u]=1; *total+=cout[u]; for(i=0;i<n;i++) { if(!pris[i] && adj[u*n+i]<cout[i]) { cout[i]=adj[u*n+i]; parent[i]=u; } } } return 1; }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"cout")!=0) { return erreur(); }
+    if(strcmp(mode,"cout")!=0 && strcmp(mode,"parents")!=0) { return erreur(); }
     int n,i,a,b,w,parent[32]; long long adj[1024],total;
     if(argc<3 || argc>515 || !lire(argv[2],1,32,&n)) { return erreur(); }
     for(i=0;i<n*n;i++) { adj[i]=INF; }
@@ -53,6 +54,6 @@ int main(int argc,char **argv) {
         printf("cout=%lld\n",total);
         return 0;
     }
-
+    affiche_i(parent,n);
     return 0;
 }
