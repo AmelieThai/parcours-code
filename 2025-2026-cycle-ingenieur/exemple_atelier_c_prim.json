@@ -1,0 +1,12 @@
+{
+  "source": "atelier_c_prim.c",
+  "language": "C",
+  "args": [
+    "parents",
+    3,
+    "0:1:1",
+    "1:2:2",
+    "0:2:5"
+  ],
+  "expected_stdout": "-1,0,1\n"
+}
