@@ -1,0 +1,12 @@
+{
+  "source": "atelier_c_knapsack.c",
+  "language": "C",
+  "args": [
+    "objets",
+    5,
+    "2:3",
+    "3:4",
+    "4:5"
+  ],
+  "expected_stdout": "0,1\n"
+}
