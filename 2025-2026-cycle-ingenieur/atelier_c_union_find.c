@@ -39,11 +39,12 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 int racine(int *p,int x) { while(p[x]!=x) { p[x]=p[p[x]]; x=p[x]; } return x; }
 int fusion(int *p,int *taille,int a,int b) { int t; a=racine(p,a); b=racine(p,b); if(a==b) { return 0; } if(taille[a]<taille[b]) { t=a;a=b;b=t; } p[b]=a; taille[a]+=taille[b]; return 1; }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"composantes")!=0) { return erreur(); }
+    if(strcmp(mode,"composantes")!=0 && strcmp(mode,"representants")!=0) { return erreur(); }
     int n,p[32],taille[32],i,a,b,w,total;
     if(argc<3 || argc>515 || !lire(argv[2],1,32,&n)) { return erreur(); } total=n;
     for(i=0;i<n;i++) { p[i]=i; taille[i]=1; }
@@ -53,6 +54,6 @@ int main(int argc,char **argv) {
         printf("composantes=%d\n",total);
         return 0;
     }
-
+    for(i=0;i<n;i++) { p[i]=racine(p,i); } affiche_i(p,n);
     return 0;
 }
