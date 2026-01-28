@@ -1,0 +1,11 @@
+{
+  "source": "atelier_c_union_find.c",
+  "language": "C",
+  "args": [
+    "representants",
+    4,
+    "0:1",
+    "2:3"
+  ],
+  "expected_stdout": "0,0,2,2\n"
+}
