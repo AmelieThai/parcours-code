@@ -40,23 +40,24 @@ typedef struct { int a,b,w; } Arete;
 int comparer(const void *x,const void *y) { const Arete *a=x,*b=y; if(a->w!=b->w) { return a->w<b->w?-1:1; } if(a->a!=b->a) { return a->a<b->a?-1:1; } return (a->b>b->b)-(a->b<b->b); }
 int racine(int *p,int x) { while(p[x]!=x) { p[x]=p[p[x]]; x=p[x]; } return x; }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"cout")!=0) { return erreur(); }
-    int n,e,i,parents[32],compte=0; Arete edges[512]; long long total=0;
+    if(strcmp(mode,"cout")!=0 && strcmp(mode,"aretes")!=0) { return erreur(); }
+    int n,e,i,parents[32],compte=0; Arete edges[512],retenues[31]; long long total=0;
     if(argc<3 || argc>515 || !lire(argv[2],1,32,&n)) { return erreur(); } e=argc-3;
     for(i=0;i<n;i++) { parents[i]=i; }
     for(i=0;i<e;i++) { if(!arete(argv[3+i],n,1,1,&edges[i].a,&edges[i].b,&edges[i].w)) { return erreur(); } }
     qsort(edges,(size_t)e,sizeof *edges,comparer);
-    for(i=0;i<e && compte<n-1;i++) { int a=racine(parents,edges[i].a),b=racine(parents,edges[i].b); if(a!=b) { parents[b]=a; compte++; total+=edges[i].w; } }
+    for(i=0;i<e && compte<n-1;i++) { int a=racine(parents,edges[i].a),b=racine(parents,edges[i].b); if(a!=b) { parents[b]=a; retenues[compte++]=edges[i]; total+=edges[i].w; } }
     if(compte!=n-1) { return erreur(); }
 
     if(strcmp(mode,"cout")==0) {
         printf("cout=%lld\n",total);
         return 0;
     }
-
+    for(i=0;i<compte;i++) { if(i) { putchar(','); } printf("%d:%d:%d",retenues[i].a,retenues[i].b,retenues[i].w); } putchar('\n');
     return 0;
 }
