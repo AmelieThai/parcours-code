@@ -1,0 +1,12 @@
+{
+  "source": "atelier_c_kruskal.c",
+  "language": "C",
+  "args": [
+    "aretes",
+    3,
+    "0:1:1",
+    "1:2:2",
+    "0:2:8"
+  ],
+  "expected_stdout": "0:1:1,1:2:2\n"
+}
