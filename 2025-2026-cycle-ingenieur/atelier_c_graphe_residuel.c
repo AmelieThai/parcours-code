@@ -37,11 +37,12 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
     *a=(int)v[0]; *b=(int)v[1]; *w=(int)v[2]; return 1;
 }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"reseau")!=0) { return erreur(); }
+    if(strcmp(mode,"reseau")!=0 && strcmp(mode,"augmenter")!=0) { return erreur(); }
     int n,i,u=0,v=0,delta=0,debut=3,a,b,w; long long capacites[1024]={0};
     if(argc<3 || !lire(argv[2],1,32,&n)) { return erreur(); }
     if(strcmp(mode,"augmenter")==0) { if(argc<6 || !lire(argv[3],0,n-1,&u) || !lire(argv[4],0,n-1,&v) || u==v || !lire(argv[5],0,1000000,&delta)) { return erreur(); } debut=6; }
@@ -52,6 +53,6 @@ int main(int argc,char **argv) {
         for(i=0;i<n;i++) { affiche_ll(capacites+i*n,n); }
         return 0;
     }
-
+    if(capacites[u*n+v]<delta) { return erreur(); } capacites[u*n+v]-=delta; capacites[v*n+u]+=delta; for(i=0;i<n;i++) { affiche_ll(capacites+i*n,n); }
     return 0;
 }
