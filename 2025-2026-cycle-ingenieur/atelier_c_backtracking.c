@@ -38,11 +38,13 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 }
 int existe(const int *v,int n,int cible) { if(cible==0) { return 1; } if(n==0 || cible<0) { return 0; } return existe(v+1,n-1,cible) || existe(v+1,n-1,cible-v[0]); }
 
+unsigned long long compter(const int *v,int n,int cible) { if(cible<0) { return 0; } if(n==0) { return cible==0; } return compter(v+1,n-1,cible)+compter(v+1,n-1,cible-v[0]); }
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"somme")!=0) { return erreur(); }
+    if(strcmp(mode,"somme")!=0 && strcmp(mode,"compter")!=0) { return erreur(); }
     int cible,v[256],n,i;
     if(argc<3 || !lire(argv[2],0,1000000,&cible) || !charger(argc,argv,3,v,&n) || n>20) { return erreur(); }
     for(i=0;i<n;i++) { if(v[i]<0) { return erreur(); } }
@@ -51,6 +53,6 @@ int main(int argc,char **argv) {
         printf("existe=%d\n",existe(v,n,cible));
         return 0;
     }
-
+    printf("solutions=%llu\n",compter(v,n,cible));
     return 0;
 }
