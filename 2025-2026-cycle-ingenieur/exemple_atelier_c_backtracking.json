@@ -1,0 +1,12 @@
+{
+  "source": "atelier_c_backtracking.c",
+  "language": "C",
+  "args": [
+    "compter",
+    3,
+    1,
+    2,
+    3
+  ],
+  "expected_stdout": "solutions=2\n"
+}
