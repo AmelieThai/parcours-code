@@ -38,11 +38,13 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 }
 unsigned long long compter_reines(int n,int ligne,unsigned int colonnes,unsigned int dg,unsigned int dd) { unsigned long long total=0; unsigned int masque=(1U<<n)-1U,libres=masque&~(colonnes|dg|dd); if(ligne==n) { return 1; } while(libres) { unsigned int bit=libres&(~libres+1U); libres-=bit; total+=compter_reines(n,ligne+1,colonnes|bit,((dg|bit)<<1)&masque,(dd|bit)>>1); } return total; }
 
+int premiere(int n,int ligne,unsigned int c,unsigned int dg,unsigned int dd,int *choix) { unsigned int masque=(1U<<n)-1U,libres=masque&~(c|dg|dd); if(ligne==n) { return 1; } while(libres) { unsigned int bit=libres&(~libres+1U),copie=bit; int colonne=0; libres-=bit; while(copie>1U) { copie>>=1; colonne++; } choix[ligne]=colonne; if(premiere(n,ligne+1,c|bit,((dg|bit)<<1)&masque,(dd|bit)>>1,choix)) { return 1; } } return 0; }
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"compter")!=0) { return erreur(); }
+    if(strcmp(mode,"compter")!=0 && strcmp(mode,"solution")!=0) { return erreur(); }
     int n;
     if(argc!=3 || !lire(argv[2],1,12,&n)) { return erreur(); }
 
@@ -50,6 +52,6 @@ int main(int argc,char **argv) {
         printf("solutions=%llu\n",compter_reines(n,0,0,0,0));
         return 0;
     }
-
+    { int colonnes[12]; if(premiere(n,0,0,0,0,colonnes)) { affiche_i(colonnes,n); } else { puts("aucune"); } }
     return 0;
 }
