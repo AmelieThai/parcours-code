@@ -38,11 +38,12 @@ int arete(const char *s,int n,int pond,int negatif,int *a,int *b,int *w) {
 }
 long long construire(int *frequences,int n,int *parents) { long long poids[64],total=0; int actifs[64]={0},i,taille=n; for(i=0;i<64;i++) { parents[i]=-1; } for(i=0;i<n;i++) { poids[i]=frequences[i]; actifs[i]=1; } while(taille<2*n-1) { int a=-1,b=-1; for(i=0;i<taille;i++) { if(actifs[i] && (a<0 || poids[i]<poids[a])) { a=i; } } actifs[a]=0; for(i=0;i<taille;i++) { if(actifs[i] && (b<0 || poids[i]<poids[b])) { b=i; } } actifs[b]=0; poids[taille]=poids[a]+poids[b]; total+=poids[taille]; parents[a]=parents[b]=taille; actifs[taille++]=1; } return total; }
 
+
 int main(int argc,char **argv) {
     const char *mode;
     if(argc<2) { return erreur(); }
     mode=argv[1];
-    if(strcmp(mode,"cout")!=0) { return erreur(); }
+    if(strcmp(mode,"cout")!=0 && strcmp(mode,"longueurs")!=0) { return erreur(); }
     int frequences[256],n,i,parents[64]; long long cout;
     if(!charger(argc,argv,2,frequences,&n) || n<1 || n>32) { return erreur(); }
     for(i=0;i<n;i++) { if(frequences[i]<=0) { return erreur(); } }
@@ -52,6 +53,6 @@ int main(int argc,char **argv) {
         printf("cout=%lld\n",cout);
         return 0;
     }
-
+    { int longueurs[32]; for(i=0;i<n;i++) { int j=i; longueurs[i]=0; while(parents[j]>=0) { longueurs[i]++; j=parents[j]; } } affiche_i(longueurs,n); }
     return 0;
 }
