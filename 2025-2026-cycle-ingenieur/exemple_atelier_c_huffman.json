@@ -1,0 +1,14 @@
+{
+  "source": "atelier_c_huffman.c",
+  "language": "C",
+  "args": [
+    "longueurs",
+    5,
+    9,
+    12,
+    13,
+    16,
+    45
+  ],
+  "expected_stdout": "4,4,3,3,3,1\n"
+}
