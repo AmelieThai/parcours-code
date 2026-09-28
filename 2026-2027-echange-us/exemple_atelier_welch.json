@@ -1,0 +1,6 @@
+{
+  "source": "atelier_welch.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "[0.0, 0.0, 1.0, 0.0]\n"
+}
