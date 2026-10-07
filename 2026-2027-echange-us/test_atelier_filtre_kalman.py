@@ -1,0 +1,12 @@
+import math
+import random
+import unittest
+import atelier_filtre_kalman as m
+
+class AtelierTests(unittest.TestCase):
+
+    def test_01_base_reference(self):
+        self.assertEqual(m.corriger(0, 1, 2, 1), (1, 0.5))
+        self.assertEqual(m.corriger(3, 0, 9, 1), (3, 0))
+if __name__ == '__main__':
+    unittest.main()
