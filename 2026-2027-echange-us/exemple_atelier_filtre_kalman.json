@@ -1,0 +1,6 @@
+{
+  "source": "atelier_filtre_kalman.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "[(0.5, 0.5), (0.666667, 0.333333)]\n"
+}
