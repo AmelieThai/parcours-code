@@ -1,0 +1,6 @@
+{
+  "source": "atelier_automate_cellulaire.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "[[0, 0, 1, 0, 0], [0, 1, 0, 1, 0], [1, 0, 0, 0, 1]]\n"
+}
