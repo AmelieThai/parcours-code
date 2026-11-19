@@ -21,5 +21,25 @@ def reecrire(axiome,regles,iterations,max_longueur=100000):
     return mot
 
 
+def tortue(mot,angle=90.0,pas=1.0):
+    if any(not math.isfinite(x) for x in (angle,pas)) or pas<=0:
+        raise ValueError("Angle fini et pas positif requis.")
+    x,y,direction=0.0,0.0,0.0
+    pile,segments=[],[]
+    for symbole in mot:
+        if symbole=='F':
+            nx,ny=x+pas*math.cos(math.radians(direction)),y+pas*math.sin(math.radians(direction))
+            segments.append(((x,y),(nx,ny)))
+            x,y=nx,ny
+        elif symbole=='+': direction+=angle
+        elif symbole=='-': direction-=angle
+        elif symbole=='[': pile.append((x,y,direction))
+        elif symbole==']':
+            if not pile: raise ValueError("Crochet fermant sans ouverture.")
+            x,y,direction=pile.pop()
+    if pile: raise ValueError("Branche non refermée.")
+    return segments
+
+
 if __name__ == "__main__":
-    print(reecrire("F",{"F":"F+F"},2))
+    print(len(tortue(reecrire("F",{"F":"F+F"},2))))
