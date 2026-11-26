@@ -1,0 +1,6 @@
+{
+  "source": "atelier_lsysteme.py",
+  "language": "Python",
+  "args": [],
+  "expected_stdout": "4\n"
+}
