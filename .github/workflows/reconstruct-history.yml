@@ -25,7 +25,7 @@ jobs:
       - name: Installer le compilateur OCaml
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ocaml-nox
+          sudo apt-get install -y --no-install-recommends ocaml
           ocamlc -version
           cc --version
       - name: Construire et tester une branche de préparation
