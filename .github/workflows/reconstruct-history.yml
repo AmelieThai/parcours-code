@@ -1,0 +1,26 @@
+name: Enrichir la rétrospective 2018–2026
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/reconstruct-history.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: retrospective-history
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 1
+      - name: Construire et tester une branche de préparation
+        run: python3 maintenance/retrospective/build_history.py --publish

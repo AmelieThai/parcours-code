@@ -1,0 +1,628 @@
+[
+  {
+    "date": "2018-09-03T12:00:00+00:00",
+    "message": "Documenter les étapes et la provenance",
+    "files": [
+      "README.md",
+      "RETROSPECTIVE.md",
+      "INDEX.md",
+      "run_tests.py",
+      ".gitignore"
+    ]
+  },
+  {
+    "date": "2018-09-19T12:00:00+00:00",
+    "message": "Lycée · Convertir Celsius et Fahrenheit",
+    "files": [
+      "2018-2021-lycee/conversions_temperature.py",
+      "2018-2021-lycee/test_conversions_temperature.py",
+      "2018-2021-lycee/README.md",
+      "2018-2021-lycee/__init__.py"
+    ]
+  },
+  {
+    "date": "2018-09-26T12:00:00+00:00",
+    "message": "Lycée · Décomposer une durée",
+    "files": [
+      "2018-2021-lycee/durees.py",
+      "2018-2021-lycee/test_durees.py"
+    ]
+  },
+  {
+    "date": "2018-10-10T12:00:00+00:00",
+    "message": "Lycée · Calculs et pourcentages",
+    "files": [
+      "2018-2021-lycee/calculs.py",
+      "2018-2021-lycee/test_calculs.py"
+    ]
+  },
+  {
+    "date": "2018-10-24T12:00:00+00:00",
+    "message": "Lycée · Calculer des grandeurs géométriques",
+    "files": [
+      "2018-2021-lycee/geometrie.py",
+      "2018-2021-lycee/test_geometrie.py"
+    ]
+  },
+  {
+    "date": "2018-11-14T12:00:00+00:00",
+    "message": "Lycée · Répartir des centimes",
+    "files": [
+      "2018-2021-lycee/monnaie_centimes.py",
+      "2018-2021-lycee/test_monnaie_centimes.py"
+    ]
+  },
+  {
+    "date": "2018-12-05T12:00:00+00:00",
+    "message": "Lycée · Construire une table",
+    "files": [
+      "2018-2021-lycee/tables_multiplication.py",
+      "2018-2021-lycee/test_tables_multiplication.py"
+    ]
+  },
+  {
+    "date": "2018-12-19T12:00:00+00:00",
+    "message": "Lycée · Classer pairs et impairs",
+    "files": [
+      "2018-2021-lycee/parite.py",
+      "2018-2021-lycee/test_parite.py"
+    ]
+  },
+  {
+    "date": "2019-01-23T12:00:00+00:00",
+    "message": "Lycée · Calculer le PGCD",
+    "files": [
+      "2018-2021-lycee/pgcd.py",
+      "2018-2021-lycee/test_pgcd.py"
+    ]
+  },
+  {
+    "date": "2019-02-06T12:00:00+00:00",
+    "message": "Lycée · Fonctions et conditions",
+    "files": [
+      "2018-2021-lycee/fonctions.py",
+      "2018-2021-lycee/test_fonctions.py"
+    ]
+  },
+  {
+    "date": "2019-03-20T12:00:00+00:00",
+    "message": "Lycée · Reconnaître les nombres premiers",
+    "files": [
+      "2018-2021-lycee/nombres_premiers.py",
+      "2018-2021-lycee/test_nombres_premiers.py"
+    ]
+  },
+  {
+    "date": "2019-05-22T12:00:00+00:00",
+    "message": "Lycée · Factoriser un entier",
+    "files": [
+      "2018-2021-lycee/decomposition_entiers.py",
+      "2018-2021-lycee/test_decomposition_entiers.py"
+    ]
+  },
+  {
+    "date": "2019-09-18T12:00:00+00:00",
+    "message": "Lycée · Explorer une suite arithmétique",
+    "files": [
+      "2018-2021-lycee/suites_arithmetiques.py",
+      "2018-2021-lycee/test_suites_arithmetiques.py"
+    ]
+  },
+  {
+    "date": "2019-10-09T12:00:00+00:00",
+    "message": "Lycée · Transformer une liste de notes",
+    "files": [
+      "2018-2021-lycee/listes.py",
+      "2018-2021-lycee/test_listes.py"
+    ]
+  },
+  {
+    "date": "2019-10-23T12:00:00+00:00",
+    "message": "Lycée · Explorer une suite géométrique",
+    "files": [
+      "2018-2021-lycee/suites_geometriques.py",
+      "2018-2021-lycee/test_suites_geometriques.py"
+    ]
+  },
+  {
+    "date": "2019-12-11T12:00:00+00:00",
+    "message": "Lycée · Compter des mots",
+    "files": [
+      "2018-2021-lycee/frequences_mots.py",
+      "2018-2021-lycee/test_frequences_mots.py"
+    ]
+  },
+  {
+    "date": "2020-01-22T12:00:00+00:00",
+    "message": "Lycée · Détecter les palindromes",
+    "files": [
+      "2018-2021-lycee/palindromes.py",
+      "2018-2021-lycee/test_palindromes.py"
+    ]
+  },
+  {
+    "date": "2020-02-12T12:00:00+00:00",
+    "message": "Lycée · Recherche séquentielle",
+    "files": [
+      "2018-2021-lycee/recherche.py",
+      "2018-2021-lycee/test_recherche.py"
+    ]
+  },
+  {
+    "date": "2020-03-18T12:00:00+00:00",
+    "message": "Lycée · Changer de base",
+    "files": [
+      "2018-2021-lycee/conversion_bases.py",
+      "2018-2021-lycee/test_conversion_bases.py"
+    ]
+  },
+  {
+    "date": "2020-05-20T12:00:00+00:00",
+    "message": "Lycée · Calculer la loi d’une somme de dés",
+    "files": [
+      "2018-2021-lycee/probabilites_des.py",
+      "2018-2021-lycee/test_probabilites_des.py"
+    ]
+  },
+  {
+    "date": "2020-09-23T12:00:00+00:00",
+    "message": "Lycée · Ajuster une droite",
+    "files": [
+      "2018-2021-lycee/regression_affine.py",
+      "2018-2021-lycee/test_regression_affine.py"
+    ]
+  },
+  {
+    "date": "2020-10-14T12:00:00+00:00",
+    "message": "Lycée · Moyenne et médiane",
+    "files": [
+      "2018-2021-lycee/statistiques.py",
+      "2018-2021-lycee/test_statistiques.py"
+    ]
+  },
+  {
+    "date": "2020-10-21T12:00:00+00:00",
+    "message": "Lycée · Échantillonner sans remise",
+    "files": [
+      "2018-2021-lycee/echantillonnage_aleatoire.py",
+      "2018-2021-lycee/test_echantillonnage_aleatoire.py"
+    ]
+  },
+  {
+    "date": "2020-12-09T12:00:00+00:00",
+    "message": "Lycée · Lire des mesures CSV",
+    "files": [
+      "2018-2021-lycee/lecture_csv.py",
+      "2018-2021-lycee/test_lecture_csv.py"
+    ]
+  },
+  {
+    "date": "2021-01-20T12:00:00+00:00",
+    "message": "Lycée · Résoudre une équation par dichotomie",
+    "files": [
+      "2018-2021-lycee/bisection_equation.py",
+      "2018-2021-lycee/test_bisection_equation.py"
+    ]
+  },
+  {
+    "date": "2021-02-10T12:00:00+00:00",
+    "message": "Lycée · Lire et valider un fichier de mesures",
+    "files": [
+      "2018-2021-lycee/fichiers.py",
+      "2018-2021-lycee/test_fichiers.py",
+      "2018-2021-lycee/mesures.txt"
+    ]
+  },
+  {
+    "date": "2021-03-17T12:00:00+00:00",
+    "message": "Lycée · Simuler une marche aléatoire",
+    "files": [
+      "2018-2021-lycee/simulation_marche.py",
+      "2018-2021-lycee/test_simulation_marche.py"
+    ]
+  },
+  {
+    "date": "2021-05-19T12:00:00+00:00",
+    "message": "Lycée · Estimer une intégrale par simulation",
+    "files": [
+      "2018-2021-lycee/integrale_monte_carlo.py",
+      "2018-2021-lycee/test_integrale_monte_carlo.py"
+    ]
+  },
+  {
+    "date": "2021-10-13T12:00:00+00:00",
+    "message": "MPSI info · Recherche dichotomique",
+    "files": [
+      "2021-2022-mpsi-info/dichotomie.py",
+      "2021-2022-mpsi-info/test_dichotomie.py",
+      "2021-2022-mpsi-info/README.md",
+      "2021-2022-mpsi-info/__init__.py"
+    ]
+  },
+  {
+    "date": "2021-10-20T12:00:00+00:00",
+    "message": "MPSI info · Vérifier les délimiteurs avec une pile",
+    "files": [
+      "2021-2022-mpsi-info/pile_parentheses.py",
+      "2021-2022-mpsi-info/test_pile_parentheses.py"
+    ]
+  },
+  {
+    "date": "2021-11-17T12:00:00+00:00",
+    "message": "MPSI info · Construire le crible d’Ératosthène",
+    "files": [
+      "2021-2022-mpsi-info/crible_eratosthene.py",
+      "2021-2022-mpsi-info/test_crible_eratosthene.py"
+    ]
+  },
+  {
+    "date": "2021-12-08T12:00:00+00:00",
+    "message": "MPSI info · Tri fusion",
+    "files": [
+      "2021-2022-mpsi-info/tri_fusion.py",
+      "2021-2022-mpsi-info/test_tri_fusion.py"
+    ]
+  },
+  {
+    "date": "2021-12-15T12:00:00+00:00",
+    "message": "MPSI info · Rechercher un motif dans une chaîne",
+    "files": [
+      "2021-2022-mpsi-info/recherche_motif.py",
+      "2021-2022-mpsi-info/test_recherche_motif.py"
+    ]
+  },
+  {
+    "date": "2022-01-19T12:00:00+00:00",
+    "message": "MPSI info · Organiser les données dans un arbre binaire",
+    "files": [
+      "2021-2022-mpsi-info/arbres_binaires.py",
+      "2021-2022-mpsi-info/test_arbres_binaires.py"
+    ]
+  },
+  {
+    "date": "2022-02-09T12:00:00+00:00",
+    "message": "MPSI info · Exponentiation récursive",
+    "files": [
+      "2021-2022-mpsi-info/recursivite.py",
+      "2021-2022-mpsi-info/test_recursivite.py"
+    ]
+  },
+  {
+    "date": "2022-03-16T12:00:00+00:00",
+    "message": "MPSI info · Résoudre un problème par programmation dynamique",
+    "files": [
+      "2021-2022-mpsi-info/programmation_dynamique.py",
+      "2021-2022-mpsi-info/test_programmation_dynamique.py"
+    ]
+  },
+  {
+    "date": "2022-04-13T12:00:00+00:00",
+    "message": "MPSI info · Comparer les coûts de recherche",
+    "files": [
+      "2021-2022-mpsi-info/complexite.py",
+      "2021-2022-mpsi-info/test_complexite.py"
+    ]
+  },
+  {
+    "date": "2022-05-18T12:00:00+00:00",
+    "message": "MPSI info · Explorer un graphe en profondeur",
+    "files": [
+      "2021-2022-mpsi-info/parcours_profondeur.py",
+      "2021-2022-mpsi-info/test_parcours_profondeur.py"
+    ]
+  },
+  {
+    "date": "2022-10-12T12:00:00+00:00",
+    "message": "PCSI · Système linéaire avec pivot partiel",
+    "files": [
+      "2022-2023-pcsi/gauss.py",
+      "2022-2023-pcsi/test_gauss.py",
+      "2022-2023-pcsi/README.md",
+      "2022-2023-pcsi/__init__.py"
+    ]
+  },
+  {
+    "date": "2022-10-19T12:00:00+00:00",
+    "message": "PCSI · Approcher une racine par Newton",
+    "files": [
+      "2022-2023-pcsi/methode_newton.py",
+      "2022-2023-pcsi/test_methode_newton.py"
+    ]
+  },
+  {
+    "date": "2022-11-16T12:00:00+00:00",
+    "message": "PCSI · Interpoler des mesures par Lagrange",
+    "files": [
+      "2022-2023-pcsi/interpolation_lagrange.py",
+      "2022-2023-pcsi/test_interpolation_lagrange.py"
+    ]
+  },
+  {
+    "date": "2022-12-14T12:00:00+00:00",
+    "message": "PCSI · Approcher une dérivée par différence centrée",
+    "files": [
+      "2022-2023-pcsi/derivee_numerique.py",
+      "2022-2023-pcsi/test_derivee_numerique.py"
+    ]
+  },
+  {
+    "date": "2023-01-18T12:00:00+00:00",
+    "message": "PCSI · Intégrer une équation différentielle par Euler",
+    "files": [
+      "2022-2023-pcsi/euler_explicite.py",
+      "2022-2023-pcsi/test_euler_explicite.py"
+    ]
+  },
+  {
+    "date": "2023-02-08T12:00:00+00:00",
+    "message": "PCSI · Intégration par les trapèzes",
+    "files": [
+      "2022-2023-pcsi/integration.py",
+      "2022-2023-pcsi/test_integration.py"
+    ]
+  },
+  {
+    "date": "2023-03-15T12:00:00+00:00",
+    "message": "PCSI · Approcher une intégrale avec Simpson",
+    "files": [
+      "2022-2023-pcsi/integration_simpson.py",
+      "2022-2023-pcsi/test_integration_simpson.py"
+    ]
+  },
+  {
+    "date": "2023-05-17T12:00:00+00:00",
+    "message": "PCSI · Calculer l’équilibre de ressorts en série",
+    "files": [
+      "2022-2023-pcsi/ressort_equilibre.py",
+      "2022-2023-pcsi/test_ressort_equilibre.py"
+    ]
+  },
+  {
+    "date": "2023-10-11T12:00:00+00:00",
+    "message": "PSI · Filtre par moyenne glissante",
+    "files": [
+      "2023-2024-psi/filtrage.py",
+      "2023-2024-psi/test_filtrage.py",
+      "2023-2024-psi/README.md",
+      "2023-2024-psi/__init__.py"
+    ]
+  },
+  {
+    "date": "2023-10-18T12:00:00+00:00",
+    "message": "PSI · Mesurer une corrélation linéaire",
+    "files": [
+      "2023-2024-psi/correlation.py",
+      "2023-2024-psi/test_correlation.py"
+    ]
+  },
+  {
+    "date": "2023-11-15T12:00:00+00:00",
+    "message": "PSI · Calculer les racines d’un polynôme quadratique",
+    "files": [
+      "2023-2024-psi/zeros_polynome_quadratique.py",
+      "2023-2024-psi/test_zeros_polynome_quadratique.py"
+    ]
+  },
+  {
+    "date": "2023-12-13T12:00:00+00:00",
+    "message": "PSI · Approcher une transformée de Laplace tronquée",
+    "files": [
+      "2023-2024-psi/transformee_laplace_numerique.py",
+      "2023-2024-psi/test_transformee_laplace_numerique.py"
+    ]
+  },
+  {
+    "date": "2024-01-24T12:00:00+00:00",
+    "message": "PSI · Convolution discrète",
+    "files": [
+      "2023-2024-psi/convolutions.py",
+      "2023-2024-psi/test_convolutions.py"
+    ]
+  },
+  {
+    "date": "2024-02-14T12:00:00+00:00",
+    "message": "PSI · Simulation de Bernoulli reproductible",
+    "files": [
+      "2023-2024-psi/simulation.py",
+      "2023-2024-psi/test_simulation.py"
+    ]
+  },
+  {
+    "date": "2024-03-20T12:00:00+00:00",
+    "message": "PSI · Réponse temporelle RC",
+    "files": [
+      "2023-2024-psi/reponse_rc.py",
+      "2023-2024-psi/test_reponse_rc.py"
+    ]
+  },
+  {
+    "date": "2024-05-22T12:00:00+00:00",
+    "message": "PSI · Diffusion thermique 1D",
+    "files": [
+      "2023-2024-psi/diffusion_1d.py",
+      "2023-2024-psi/test_diffusion_1d.py"
+    ]
+  },
+  {
+    "date": "2024-10-09T12:00:00+00:00",
+    "message": "Études supérieures · SQLite et requêtes paramétrées",
+    "files": [
+      "2024-2025-etudes-superieures/base_donnees.py",
+      "2024-2025-etudes-superieures/test_base_donnees.py",
+      "2024-2025-etudes-superieures/README.md",
+      "2024-2025-etudes-superieures/__init__.py"
+    ]
+  },
+  {
+    "date": "2024-10-16T12:00:00+00:00",
+    "message": "Études supérieures · Budget de projet",
+    "files": [
+      "2024-2025-etudes-superieures/budget_projet.py",
+      "2024-2025-etudes-superieures/test_budget_projet.py"
+    ]
+  },
+  {
+    "date": "2024-11-20T12:00:00+00:00",
+    "message": "Études supérieures · Commandes atomiques",
+    "files": [
+      "2024-2025-etudes-superieures/gestion_commandes.py",
+      "2024-2025-etudes-superieures/test_gestion_commandes.py"
+    ]
+  },
+  {
+    "date": "2024-12-11T12:00:00+00:00",
+    "message": "Études supérieures · Indicateurs de vente",
+    "files": [
+      "2024-2025-etudes-superieures/indicateurs_vente.py",
+      "2024-2025-etudes-superieures/test_indicateurs_vente.py"
+    ]
+  },
+  {
+    "date": "2025-01-22T12:00:00+00:00",
+    "message": "Études supérieures · Jointure clients-commandes",
+    "files": [
+      "2024-2025-etudes-superieures/jointures_sql.py",
+      "2024-2025-etudes-superieures/test_jointures_sql.py"
+    ]
+  },
+  {
+    "date": "2025-02-12T12:00:00+00:00",
+    "message": "Études supérieures · Modèle d’inventaire et invariants",
+    "files": [
+      "2024-2025-etudes-superieures/inventaire.py",
+      "2024-2025-etudes-superieures/test_inventaire.py"
+    ]
+  },
+  {
+    "date": "2025-03-19T12:00:00+00:00",
+    "message": "Études supérieures · Seuil de réapprovisionnement",
+    "files": [
+      "2024-2025-etudes-superieures/analyse_stock.py",
+      "2024-2025-etudes-superieures/test_analyse_stock.py"
+    ]
+  },
+  {
+    "date": "2025-05-21T12:00:00+00:00",
+    "message": "Études supérieures · Dépendances de tâches",
+    "files": [
+      "2024-2025-etudes-superieures/planification_taches.py",
+      "2024-2025-etudes-superieures/test_planification_taches.py"
+    ]
+  },
+  {
+    "date": "2025-10-08T12:00:00+00:00",
+    "message": "Cycle ingénieur · Parcours en largeur",
+    "files": [
+      "2025-2026-cycle-ingenieur/graphes.py",
+      "2025-2026-cycle-ingenieur/test_graphes.py",
+      "2025-2026-cycle-ingenieur/README.md",
+      "2025-2026-cycle-ingenieur/__init__.py"
+    ]
+  },
+  {
+    "date": "2025-10-15T12:00:00+00:00",
+    "message": "Cycle ingénieur · Ensembles disjoints",
+    "files": [
+      "2025-2026-cycle-ingenieur/union_find.py",
+      "2025-2026-cycle-ingenieur/test_union_find.py"
+    ]
+  },
+  {
+    "date": "2025-11-19T12:00:00+00:00",
+    "message": "Cycle ingénieur · Arbre couvrant minimal",
+    "files": [
+      "2025-2026-cycle-ingenieur/kruskal.py",
+      "2025-2026-cycle-ingenieur/test_kruskal.py"
+    ]
+  },
+  {
+    "date": "2025-12-10T12:00:00+00:00",
+    "message": "Cycle ingénieur · Flot maximal",
+    "files": [
+      "2025-2026-cycle-ingenieur/flot_maximal.py",
+      "2025-2026-cycle-ingenieur/test_flot_maximal.py"
+    ]
+  },
+  {
+    "date": "2026-01-21T12:00:00+00:00",
+    "message": "Cycle ingénieur · Descente de gradient",
+    "files": [
+      "2025-2026-cycle-ingenieur/descente_gradient.py",
+      "2025-2026-cycle-ingenieur/test_descente_gradient.py"
+    ]
+  },
+  {
+    "date": "2026-02-11T12:00:00+00:00",
+    "message": "Cycle ingénieur · Plus courts chemins pondérés",
+    "files": [
+      "2025-2026-cycle-ingenieur/dijkstra.py",
+      "2025-2026-cycle-ingenieur/test_dijkstra.py"
+    ]
+  },
+  {
+    "date": "2026-03-18T12:00:00+00:00",
+    "message": "Cycle ingénieur · Estimation de pi",
+    "files": [
+      "2025-2026-cycle-ingenieur/monte_carlo_pi.py",
+      "2025-2026-cycle-ingenieur/test_monte_carlo_pi.py"
+    ]
+  },
+  {
+    "date": "2026-05-20T12:00:00+00:00",
+    "message": "Cycle ingénieur · Ordonnancement LPT",
+    "files": [
+      "2025-2026-cycle-ingenieur/ordonnancement_machines.py",
+      "2025-2026-cycle-ingenieur/test_ordonnancement_machines.py"
+    ]
+  },
+  {
+    "date": "2026-09-16T12:00:00+00:00",
+    "message": "Échange US · Filtre FIR causal",
+    "files": [
+      "2026-2027-echange-us/filtre_fir.py",
+      "2026-2027-echange-us/test_filtre_fir.py",
+      "2026-2027-echange-us/.gitignore",
+      "2026-2027-echange-us/README.md"
+    ]
+  },
+  {
+    "date": "2026-09-23T12:00:00+00:00",
+    "message": "Échange US · DFT et spectre d’amplitude",
+    "files": [
+      "2026-2027-echange-us/signal_discret.py",
+      "2026-2027-echange-us/test_signal_discret.py"
+    ]
+  },
+  {
+    "date": "2026-10-14T12:00:00+00:00",
+    "message": "Échange US · Régulateur PID",
+    "files": [
+      "2026-2027-echange-us/commande_pid.py",
+      "2026-2027-echange-us/test_commande_pid.py"
+    ]
+  },
+  {
+    "date": "2026-10-21T12:00:00+00:00",
+    "message": "Échange US · Oscillateur amorti par RK4",
+    "files": [
+      "2026-2027-echange-us/oscillateur.py",
+      "2026-2027-echange-us/test_oscillateur.py"
+    ]
+  },
+  {
+    "date": "2026-11-11T12:00:00+00:00",
+    "message": "Échange US · Courbes de Bézier",
+    "files": [
+      "2026-2027-echange-us/courbes_bezier.py",
+      "2026-2027-echange-us/test_courbes_bezier.py"
+    ]
+  },
+  {
+    "date": "2026-11-18T12:00:00+00:00",
+    "message": "Échange US · Mosaïque SVG violet et cyan",
+    "files": [
+      "2026-2027-echange-us/art_generatif.py",
+      "2026-2027-echange-us/test_art_generatif.py"
+    ]
+  }
+]
