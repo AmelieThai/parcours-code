@@ -28,5 +28,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends ocaml
           ocamlc -version
           cc --version
+      - name: Vérifier tous les instantanés C et OCaml
+        run: python3 maintenance/retrospective/audit_compilers.py
       - name: Construire et tester une branche de préparation
         run: python3 maintenance/retrospective/build_history.py --publish
