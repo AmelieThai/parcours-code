@@ -22,5 +22,11 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           fetch-depth: 1
+      - name: Installer le compilateur OCaml
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ocaml-nox
+          ocamlc -version
+          cc --version
       - name: Construire et tester une branche de préparation
         run: python3 maintenance/retrospective/build_history.py --publish

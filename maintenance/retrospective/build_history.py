@@ -66,7 +66,16 @@ def build(source, payload, plan, run_id, publish=False):
                 env.pop("GIT_COMMITTER_DATE", None)
                 git(work, "commit", "-m", "Rétrospective pédagogique · " + item["message"],
                     "-m", "Historique reconstitué le 8 décembre 2026 ; date d’auteur associée à une étape d’études.", env=env)
-                subprocess.run([sys.executable, "run_tests.py"], cwd=work, check=True)
+                # Chaque commit ajoute un exercice autonome et son test.
+                # Vérifier cet ajout, puis toute la suite une fois à la fin.
+                tests = [PurePosixPath(path) for path in item["files"]
+                         if PurePosixPath(path).name.startswith("test_") and path.endswith(".py")]
+                for test in tests:
+                    subprocess.run(
+                        [sys.executable, "-m", "unittest", test.stem, "-v"],
+                        cwd=work / str(test.parent), check=True,
+                    )
+            subprocess.run([sys.executable, "run_tests.py"], cwd=work, check=True)
             count = int(git(work, "rev-list", "--count", "HEAD"))
             if count != len(plan):
                 raise ValueError("Nombre de commits inattendu.")

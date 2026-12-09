@@ -248,11 +248,43 @@
     ]
   },
   {
+    "date": "2021-10-27T12:00:00+00:00",
+    "message": "MPSI info · Replier une liste en OCaml",
+    "files": [
+      "2021-2022-mpsi-info/ocaml_listes.ml",
+      "2021-2022-mpsi-info/test_ocaml_listes.py"
+    ]
+  },
+  {
+    "date": "2021-11-03T12:00:00+00:00",
+    "message": "MPSI info · Filtrer une liste en OCaml",
+    "files": [
+      "2021-2022-mpsi-info/ocaml_filtrage.ml",
+      "2021-2022-mpsi-info/test_ocaml_filtrage.py"
+    ]
+  },
+  {
     "date": "2021-11-17T12:00:00+00:00",
     "message": "MPSI info · Construire le crible d’Ératosthène",
     "files": [
       "2021-2022-mpsi-info/crible_eratosthene.py",
       "2021-2022-mpsi-info/test_crible_eratosthene.py"
+    ]
+  },
+  {
+    "date": "2021-11-24T12:00:00+00:00",
+    "message": "MPSI info · Écrire une factorielle terminale en OCaml",
+    "files": [
+      "2021-2022-mpsi-info/ocaml_recursivite.ml",
+      "2021-2022-mpsi-info/test_ocaml_recursivite.py"
+    ]
+  },
+  {
+    "date": "2021-12-01T12:00:00+00:00",
+    "message": "MPSI info · Modéliser des formes avec des variantes OCaml",
+    "files": [
+      "2021-2022-mpsi-info/ocaml_variantes.ml",
+      "2021-2022-mpsi-info/test_ocaml_variantes.py"
     ]
   },
   {
@@ -272,6 +304,14 @@
     ]
   },
   {
+    "date": "2022-01-12T12:00:00+00:00",
+    "message": "MPSI info · Décrire un arbre binaire en OCaml",
+    "files": [
+      "2021-2022-mpsi-info/ocaml_arbres.ml",
+      "2021-2022-mpsi-info/test_ocaml_arbres.py"
+    ]
+  },
+  {
     "date": "2022-01-19T12:00:00+00:00",
     "message": "MPSI info · Organiser les données dans un arbre binaire",
     "files": [
@@ -288,6 +328,14 @@
     ]
   },
   {
+    "date": "2022-02-23T12:00:00+00:00",
+    "message": "MPSI info · Trier par fusion en OCaml",
+    "files": [
+      "2021-2022-mpsi-info/ocaml_tri_fusion.ml",
+      "2021-2022-mpsi-info/test_ocaml_tri_fusion.py"
+    ]
+  },
+  {
     "date": "2022-03-16T12:00:00+00:00",
     "message": "MPSI info · Résoudre un problème par programmation dynamique",
     "files": [
@@ -296,11 +344,27 @@
     ]
   },
   {
+    "date": "2022-03-23T12:00:00+00:00",
+    "message": "MPSI info · Chercher dans un arbre de recherche OCaml",
+    "files": [
+      "2021-2022-mpsi-info/ocaml_recherche_bst.ml",
+      "2021-2022-mpsi-info/test_ocaml_recherche_bst.py"
+    ]
+  },
+  {
     "date": "2022-04-13T12:00:00+00:00",
     "message": "MPSI info · Comparer les coûts de recherche",
     "files": [
       "2021-2022-mpsi-info/complexite.py",
       "2021-2022-mpsi-info/test_complexite.py"
+    ]
+  },
+  {
+    "date": "2022-05-11T12:00:00+00:00",
+    "message": "MPSI info · Programmer un minimum de pièces en OCaml",
+    "files": [
+      "2021-2022-mpsi-info/ocaml_programmation_dynamique.ml",
+      "2021-2022-mpsi-info/test_ocaml_programmation_dynamique.py"
     ]
   },
   {
@@ -462,6 +526,22 @@
     ]
   },
   {
+    "date": "2024-10-23T12:00:00+00:00",
+    "message": "Études supérieures · Révisions MPI · Tableaux et statistiques",
+    "files": [
+      "2024-2025-etudes-superieures/c_tableaux.c",
+      "2024-2025-etudes-superieures/test_c_tableaux.py"
+    ]
+  },
+  {
+    "date": "2024-11-06T12:00:00+00:00",
+    "message": "Études supérieures · Révisions MPI · Pointeurs et échange",
+    "files": [
+      "2024-2025-etudes-superieures/c_pointeurs.c",
+      "2024-2025-etudes-superieures/test_c_pointeurs.py"
+    ]
+  },
+  {
     "date": "2024-11-20T12:00:00+00:00",
     "message": "Études supérieures · Commandes atomiques",
     "files": [
@@ -470,11 +550,35 @@
     ]
   },
   {
+    "date": "2024-11-27T12:00:00+00:00",
+    "message": "Études supérieures · Révisions MPI · Listes chaînées",
+    "files": [
+      "2024-2025-etudes-superieures/c_listes_chainees.c",
+      "2024-2025-etudes-superieures/test_c_listes_chainees.py"
+    ]
+  },
+  {
+    "date": "2024-12-04T12:00:00+00:00",
+    "message": "Études supérieures · Révisions MPI · Recherche dichotomique",
+    "files": [
+      "2024-2025-etudes-superieures/c_dichotomie.c",
+      "2024-2025-etudes-superieures/test_c_dichotomie.py"
+    ]
+  },
+  {
     "date": "2024-12-11T12:00:00+00:00",
     "message": "Études supérieures · Indicateurs de vente",
     "files": [
       "2024-2025-etudes-superieures/indicateurs_vente.py",
       "2024-2025-etudes-superieures/test_indicateurs_vente.py"
+    ]
+  },
+  {
+    "date": "2025-01-15T12:00:00+00:00",
+    "message": "Études supérieures · Révisions MPI · Pile dynamique",
+    "files": [
+      "2024-2025-etudes-superieures/c_pile.c",
+      "2024-2025-etudes-superieures/test_c_pile.py"
     ]
   },
   {
@@ -494,11 +598,35 @@
     ]
   },
   {
+    "date": "2025-02-26T12:00:00+00:00",
+    "message": "Études supérieures · Révisions MPI · Table de hachage",
+    "files": [
+      "2024-2025-etudes-superieures/c_table_hachage.c",
+      "2024-2025-etudes-superieures/test_c_table_hachage.py"
+    ]
+  },
+  {
     "date": "2025-03-19T12:00:00+00:00",
     "message": "Études supérieures · Seuil de réapprovisionnement",
     "files": [
       "2024-2025-etudes-superieures/analyse_stock.py",
       "2024-2025-etudes-superieures/test_analyse_stock.py"
+    ]
+  },
+  {
+    "date": "2025-03-26T12:00:00+00:00",
+    "message": "Études supérieures · Révisions MPI · Parcours en largeur",
+    "files": [
+      "2024-2025-etudes-superieures/c_parcours_graphe.c",
+      "2024-2025-etudes-superieures/test_c_parcours_graphe.py"
+    ]
+  },
+  {
+    "date": "2025-05-14T12:00:00+00:00",
+    "message": "Études supérieures · Révisions MPI · Dijkstra pondéré",
+    "files": [
+      "2024-2025-etudes-superieures/c_dijkstra.c",
+      "2024-2025-etudes-superieures/test_c_dijkstra.py"
     ]
   },
   {
